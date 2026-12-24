@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EkPass story</title>
+<meta name="description" content="Follow one rider through Dhaka from dawn to rainy night. An illustrated, interactive story about cashless fares, built from our own surveys of 111 commuters and 55 transport operators.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EkPass story">
+<meta property="og:description" content="Follow one rider through Dhaka from dawn to rainy night. An illustrated, interactive story about cashless fares, built from our own surveys of 111 commuters and 55 transport operators.">
+<meta property="og:url" content="https://rshriddo16-cmd.github.io/ekpass-story/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Baloo+Da+2:wght@800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d0f1c;--paper:#fff4da;--red:#e01e5a;--deep:#9c0f3d;--sky:#17b3ae;--sun:#ffc914;--blue:#1f2f9c;--green:#0c8a55;--orange:#ff7a1a;--night:#1b1a5e;--bar:52px;--g:max(5vw,16px);
+--big:Shrikhand,"Baloo Da 2",Georgia,serif;--bn:"Baloo Da 2","Anek Bangla","Noto Sans Bengali",sans-serif;--txt:"Anek Bangla","Noto Sans Bengali",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 var(--txt);overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}
+h2,h3,.fig{font-family:var(--big);font-weight:400;line-height:1.08;letter-spacing:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,70px)}h3{font-size:clamp(23px,2.4vw,34px);line-height:1.18}
+p{max-width:62ch;text-wrap:pretty}.lead{font-size:clamp(18px,1.6vw,22px);font-weight:500}
+.note{font-size:15px;line-height:1.45}
+a{color:inherit;text-underline-offset:3px}
+button{font:600 17px/1.2 var(--txt);color:inherit;min-height:46px;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+section{position:relative}
+.fr{position:absolute;left:0;right:0;top:-1px;height:34px;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 0,var(--f) 0 17px,var(--ink) 17.500px 20px,transparent 20.500px) 50% 0/40px 34px repeat-x}
+.fr::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 22px,var(--sun) 0 4px,var(--ink) 4.500px 6px,transparent 6.500px) 50% 0/40px 34px repeat-x}
+.band{padding:clamp(64px,9vw,128px) var(--g)}
+.in{max-width:1240px;margin:auto}
+.stack>*+*{margin-top:18px}
+
+/* route bar */
+nav{position:sticky;top:0;z-index:20;height:var(--bar);background:var(--paper);padding:0 var(--g);display:flex;align-items:center;gap:36px;border-bottom:3px solid var(--ink);overflow:clip}
+nav b{font:400 22px/1 var(--big)}
+#clk{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;line-height:1;width:148px;margin-right:-10px;font-variant-numeric:tabular-nums;white-space:nowrap}#clk svg{width:36px;height:36px;flex:none}
+@media(max-width:859px){nav b,#cd{display:none}#clk{width:112px;margin-right:-22px}}
+#route{position:relative;flex:1;height:100%;display:flex;justify-content:space-between}
+#route::before,#done{content:"";position:absolute;left:0;top:14px;height:4px;width:100%;background:#d9cdbb;border-radius:2px}
+#done{background:var(--red);transform-origin:0 0;transform:scaleX(0)}
+#route a{position:relative;width:0;display:flex;justify-content:center;text-decoration:none;font-size:14px;font-weight:600;line-height:1}
+#route a::before{content:"";position:absolute;top:9px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+#route a::after{content:"";position:absolute;top:0;width:44px;height:50px}
+#route a span{position:absolute;top:30px;white-space:nowrap}
+#route a:first-of-type span{left:-7px}#route a:last-of-type span{right:-7px}
+#route a[aria-current]::before{background:var(--sun)}
+#nb{position:absolute;top:0;left:-21px;width:42px;height:28px;z-index:2;pointer-events:none}
+@media(max-width:859px){#route a span{display:none}#route a[aria-current] span{display:block}nav{gap:34px}}
+
+/* hero */
+#start{--r1:#ff8f7d;--r2:#ffa488;height:calc(100svh - var(--bar));min-height:560px;overflow:clip;display:flex;flex-direction:column;background:repeating-conic-gradient(from -4deg at 50% 86%,var(--r1) 0 8deg,var(--r2) 8deg 16deg)}
+#start .top{position:relative;z-index:3;text-align:center;padding:clamp(18px,3vh,34px) var(--g) 0}
+.logo{font:400 clamp(76px,min(15vw,21vh),190px)/.95 var(--big);color:var(--sun);-webkit-text-stroke:.055em var(--ink);paint-order:stroke fill;text-shadow:.03em .03em 0 var(--red),.05em .05em 0 var(--red),.07em .07em 0 var(--red),.09em .09em 0 var(--ink)}
+#start h1{font:700 clamp(20px,2.1vw,29px)/1.25 var(--txt);margin-top:6px}
+#fan{flex:1 1 0;height:0;min-height:0;width:100%;display:block;overflow:visible;margin-top:8px}
+.fe{transform:rotate(calc(var(--a)*var(--k,1)))}
+.sw{animation:open 1.7s cubic-bezier(.2,1.2,.35,1) both,sway 6.5s ease-in-out 1.7s infinite;animation-delay:0s,calc(1.7s + var(--a)/1deg*-9ms)}
+@supports not (width:calc(1px*(2deg/1deg))){.sw{animation-delay:0s,1.7s}}
+@keyframes open{from{transform:rotate(calc(var(--a)*-.5))}}@keyframes sway{0%,100%{transform:none}30%{transform:rotate(1.7deg)}72%{transform:rotate(-1.4deg)}}
+.zz *{animation-play-state:paused!important}
+#start .cap{position:relative;z-index:3;background:var(--ink);color:var(--paper);padding:12px var(--g) 18px;display:flex;flex-wrap:wrap;gap:2px 40px;justify-content:space-between;font-weight:600}
+#start .cap p{font-size:17px;line-height:1.4}
+@media(max-width:640px){.logo{font-size:21.5vw}}@media(max-aspect-ratio:1/1){#start{height:auto;min-height:0}#fan{flex:none;height:60vw;margin-top:26px}}
+/* pay game */
+#cash{background:var(--sun)}.bub{border:3px solid var(--ink)}.bub strong{font-family:var(--bn);color:var(--red)}
+.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hand button{position:relative;aspect-ratio:2.05;border-radius:5px;color:#fff;text-align:left;padding:12px 14px;font:400 clamp(24px,3vw,40px)/1 var(--big);overflow:hidden;transition:transform .25s}
+.hand button::before{content:"";position:absolute;inset:6px;border:2px solid #ffffff70;border-radius:3px}
+.hand button svg{position:absolute;right:-8%;top:-22%;height:144%;opacity:.6}.hand button{border:3px solid var(--ink)!important}
+.hand button:hover{transform:translateY(-4px)}.hand button[aria-pressed=true]{transform:translateY(-10px) rotate(-2deg)}
+.hand small{display:block;font:600 15px/1.2 var(--txt);margin-top:6px}
+@media(max-width:640px){.hand button svg{opacity:.3}}
+.n500{background:#0c7a4c}.n1000{background:#8a2e8f}.n100{background:#1f2f9c}.ph{background:var(--ink)}
+.say{display:flex;gap:16px;align-items:flex-end;margin-bottom:26px;min-height:170px}
+.say svg{width:104px;flex:none}.say .rf{width:100px;margin-bottom:0}@media(max-width:640px){.say{gap:8px}.say svg{width:70px}.say .rf{width:68px}.bub{font-size:16px;line-height:1.35;padding:12px!important}.bub strong{font-size:24px}}
+.pr .m{display:none}.pr[data-m=ok] .ok,.pr[data-m=sad] .sad,.pr[data-m=joy] .joy{display:inline}
+.who{height:190px;width:150px;display:block;margin:0 0 4px -26px}@media(max-width:859px){.who{height:140px;width:112px}}
+.bub{background:var(--paper);border-radius:22px 22px 22px 4px;padding:18px 22px;font-weight:600;flex:1;min-height:112px;margin-bottom:26px}
+.bub strong{display:block;font-size:31px;line-height:1.2;font-weight:700}
+
+/* scrolly frame */
+.scr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(24px,5vw,90px);max-width:1360px;margin:auto;padding:0 var(--g)}
+.pin{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));display:flex;flex-direction:column;justify-content:center}
+.steps{padding:12vh 0 26vh}
+.steps li{min-height:74vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.38;transition:opacity .35s}
+.steps li.on{opacity:1}
+.steps h2{font-size:clamp(32px,3.7vw,54px)}.steps .fig{font-size:clamp(54px,7.4vw,108px);line-height:1.05}
+@media(max-width:859px){
+ .scr{display:block}.pin{height:50svh;z-index:3;margin:0 calc(var(--g)*-1);padding:10px var(--g);background:var(--pb,var(--paper));border-bottom:3px solid var(--ink)}
+ .steps{padding:4vh 0 14vh}.steps li{min-height:52svh;opacity:1}.pay{grid-template-columns:minmax(0,1fr)}
+}
+
+/* kantha */
+#ppl{background-color:#f6e4c1;--pb:#f6e4c1;border-block:10px solid var(--red)}#ppl .pin{background-image:radial-gradient(closest-side,transparent 82%,var(--pb) 99%),radial-gradient(ellipse 5px 1.2px at 8px 8px,#cfae7a 90%,transparent),radial-gradient(ellipse 5px 1.2px at 20px 20px,#e2c896 90%,transparent);background-size:100% 100%,24px 24px,24px 24px}
+#ppl::before{z-index:4;content:"";position:absolute;inset:7px;border:3px dashed var(--blue);pointer-events:none}
+#quilt{width:100%;max-height:calc(100% - 74px);display:block;overflow:visible}
+#quilt .fl{transition:transform 1.1s cubic-bezier(.5,0,.2,1),opacity .5s;cursor:pointer;outline:none}
+#quilt.raw .pt{transform:scale(0)}#quilt.raw .fl{transition:none}#quilt.raw .sewn .pt{transform:none;transition:transform .32s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--p)*55ms)}
+#quilt .fl.off{opacity:.2}#quilt .fl:hover .hb,#quilt .fl.me .hb{fill:var(--sun)}
+#pcap{background:#f6e4c1;padding:4px 12px;text-align:center;margin:8px auto 0;font-weight:600;min-height:52px;max-width:54ch;line-height:1.35}
+.how{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 14px;align-items:center;font-size:17px;line-height:1.35}
+.how svg{width:44px;height:44px;display:block}
+@media(max-width:859px){#ppl .pin{background-color:var(--pb)}#pcap{min-height:42px;font-size:15px}.how{font-size:16px;gap:6px 12px}.how svg{width:36px;height:36px}}
+
+/* india */
+#india{background:#7a0f45;color:var(--paper)}
+.line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(40px,6vw,76px) 0;position:relative}
+.line::before{content:"";position:absolute;top:11px;left:0;right:0;height:6px;background:var(--paper)}
+.line li{position:relative;padding:44px 22px 0 0}.line li::before{content:"";position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:#7a0f45;border:6px solid var(--paper)}
+.line .fig{font-size:clamp(34px,4.4vw,60px)}.line b{display:block;font-size:20px;line-height:1.3;margin:6px 0 2px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.ba .bars{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:250px;align-items:end;margin-top:14px}
+.ba .bars div{border:3px solid var(--ink);background:#ff9cbd;color:var(--ink);padding:10px 12px;font:400 32px/1 var(--big);border-radius:4px 4px 0 0}.ba .bars div+div{background:var(--sun)}
+.ba .bars span{display:block;font:600 15px/1.2 var(--txt);margin-top:4px}
+@media(max-width:859px){.line{grid-template-columns:1fr;gap:26px}.line::before{top:0;bottom:0;left:11px;right:auto;width:6px;height:auto}.line li{padding:0 0 0 48px}.ba{grid-template-columns:repeat(2,minmax(0,1fr))}.ba>:last-child{grid-column:1/-1}.ba .bars{height:190px}}
+
+/* wallet */
+#wallet{background:var(--w,var(--sky));color:var(--wt,var(--ink));transition:background-color .8s,color .8s;--pb:inherit}
+#wallet[data-s="0"]{--w:#ffc914}#wallet[data-s="1"],#wallet[data-s="2"]{--w:#2cc4bd}#wallet[data-s="3"]{--w:#1b1a5e;--wt:#fff4da}#wallet[data-s="4"]{--w:#ff9c5a}
+#wallet .pin{background:none}
+@media(max-width:859px){#wallet .pin{background:var(--w,var(--sky));transition:background-color .8s}}
+.kit{display:grid;grid-template-columns:minmax(0,300px) minmax(0,250px);gap:clamp(18px,3vw,48px);justify-content:center;align-items:center}
+.phone{background:repeating-linear-gradient(135deg,var(--red) 0 12px,var(--sun) 12px 24px,var(--sky) 24px 36px,var(--blue) 36px 48px);border:4px solid var(--ink);border-radius:38px;padding:12px}.scrn{border:4px solid var(--ink)}
+.scrn{background:var(--paper);color:var(--ink);border-radius:28px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:9px}
+.scrn>b{font:400 23px/1 var(--big)}
+.bal{background:var(--red);color:#fff;border-radius:14px;padding:14px 16px;font-weight:600;font-size:15px;transition:background-color .3s}
+.bal .fig{font-size:52px;line-height:1.1;display:block}.bal.owe{background:var(--ink)}
+.scrn button{border-radius:12px;background:#f0e2cb;display:flex;justify-content:space-between;align-items:center;padding:0 14px;width:100%;color:var(--ink)}
+.scrn button:hover{background:#e6d3b4}.scrn #scan{background:var(--sun)}
+#hist{font-size:15px;line-height:1.35;min-height:62px}#hist li{display:flex;justify-content:space-between;gap:8px;padding:4px 2px;border-top:1px solid #dccdb5}
+.rd{background:#34302f;border-radius:20px;padding:16px;color:#fff;box-shadow:inset 0 3px 0 #5d5654,inset 0 -8px 0 #211e1d}
+.rs{background:#e9f3f5;color:var(--ink);border-radius:8px;min-height:148px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-weight:600;line-height:1.3}
+.rs .fig{font-size:32px;line-height:1.1}.rd svg{display:block;width:66px;margin:14px auto 2px}
+.rd.beep .rs{background:#bff0c5}.rd.no .rs{background:#ffc9c2}
+.rep{margin-top:14px;background:#fff;color:var(--ink);padding:12px 14px 18px;font-size:15px;line-height:1.35;clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),95% 100%,90% calc(100% - 7px),85% 100%,80% calc(100% - 7px),75% 100%,70% calc(100% - 7px),65% 100%,60% calc(100% - 7px),55% 100%,50% calc(100% - 7px),45% 100%,40% calc(100% - 7px),35% 100%,30% calc(100% - 7px),25% 100%,20% calc(100% - 7px),15% 100%,10% calc(100% - 7px),5% 100%,0 calc(100% - 7px))}
+.rep div{display:flex;justify-content:space-between}
+@media(max-width:859px){.kit{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}.phone{border-radius:24px;padding:7px}.scrn{border-radius:18px;padding:10px;gap:6px}.scrn>b,#hist{display:none}.bal{padding:8px 12px}.bal .fig{font-size:32px}.scrn button{font-size:15px;min-height:44px;padding:0 10px}.rd{padding:10px;border-radius:14px}.rs{min-height:104px;padding:10px;font-size:15px}.rs .fig{font-size:22px}.rd svg{display:none}.rep{margin-top:9px;padding:8px 10px 14px;font-size:14px}}
+
+/* coins */
+#coins{background:var(--green);color:var(--paper);--pb:var(--green)}
+#pot{width:100%;height:100%;max-height:calc(100svh - 80px);display:block;font:700 23px var(--txt)}
+#pot .cn{transition:transform .9s cubic-bezier(.5,-.1,.6,1.1);transition-delay:calc(var(--i)*14ms)}#pot .cn circle{transition:fill .4s}
+#pot text{fill:var(--paper);transition:opacity .4s}#pot .hide{opacity:0}
+#deal{background:var(--sun)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);margin-top:clamp(48px,7vw,96px);align-items:start}
+@media(max-width:859px){.calc{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600}label output{float:right;font:400 25px/1 var(--big)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;color:inherit;cursor:pointer;font-size:16px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:currentColor}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:28px;margin-top:-10px;border-radius:8px;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--ink)}
+input[type=range]::-moz-range-thumb{width:34px;height:22px;border-radius:8px;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--ink)}
+.wf div{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;align-items:center;gap:12px;min-height:44px;font-weight:600;line-height:1.2}
+.wf i{display:block;height:24px;border-radius:0 4px 4px 0;background:var(--blue);transition:width .2s}.wf .m i{background:var(--red)}.wf span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#gain{font-size:clamp(64px,9vw,128px);line-height:1}
+@media(max-width:500px){.wf div{grid-template-columns:112px minmax(0,1fr) 78px;gap:8px;font-size:16px}}
+
+/* fleet rings */
+#grow{background:var(--blue);color:var(--paper);--pb:var(--blue)}
+#rings{width:100%;max-height:calc(100% - 50px);display:block;font:700 19px var(--txt)}
+#rings .bs{transition:opacity .4s,transform .7s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i)*12ms)}
+#rings .bs.off{opacity:.13;transition-delay:0s}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600;font-size:16px;margin:10px auto 0;justify-content:center}
+.key i{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:7px}
+@media(max-width:859px){.key{font-size:15px;margin-top:4px}}
+
+/* flooded road */
+#money{height:720vh;background:#ff9c5a}
+#sea{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden}
+#sea svg{width:100%;height:100%;display:block;font:700 17px var(--txt)}
+.hud{position:absolute;left:var(--g);top:clamp(14px,4vh,40px);width:min(430px,calc(100% - 2*var(--g)));background:var(--paper);border:4px solid var(--ink);border-radius:18px;padding:16px 22px 18px;box-shadow:inset 0 0 0 5px var(--red),inset 0 0 0 7px var(--paper)}
+.hud .fig{white-space:nowrap;font-size:clamp(30px,3.3vw,44px);line-height:1.1;color:var(--red);font-variant-numeric:tabular-nums}
+.hud.dry .fig{color:var(--green)}
+.hud b{font:400 24px/1.2 var(--big)}.hud p{line-height:1.4}
+@media(max-width:859px){.hud{padding:12px 18px 14px}.hud p:last-child{font-size:16px}.hud b{font-size:20px}}
+/* ways to travel */
+#ways{background:#2cc4bd}
+.lanes{margin-top:clamp(28px,4vw,52px);display:grid;gap:10px}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;font-weight:700;font-size:19px;line-height:1.2}
+.lane div{position:relative;height:74px;border-bottom:7px solid var(--ink);--w:128px}
+.lane i{position:absolute;left:0;bottom:0;height:26px;width:calc((100% - var(--w) - 62px)*var(--v)/111*var(--p,0));background:repeating-linear-gradient(90deg,var(--c) 0 26px,#fff4da 26px 32px);border:3px solid var(--ink);border-bottom:0}
+.lane div span{position:absolute;left:calc((100% - var(--w) - 62px)*var(--v)/111*var(--p,0));bottom:-5px;display:flex;align-items:center;gap:8px}
+.lane svg{display:block;width:var(--w);height:70px;flex:none}.lane b{font:400 34px/1 var(--big)}
+.lane.wt div{border-color:var(--blue);border-bottom-style:double}
+@media(max-width:640px){.lane{grid-template-columns:minmax(0,1fr);gap:0;font-size:16px}.lane div{height:52px;--w:88px;border-width:0 0 5px}.lane svg{height:48px}.lane i{height:18px}.lane b{font-size:26px}}
+/* jam */
+#jam{background:#ff9c5a;--pb:#ff9c5a}
+#jm{width:100%;max-height:calc(100% - 66px);display:block}
+#jm .vh{cursor:pointer;transition:opacity .4s}#jm .vh.off{opacity:.2}#jm .bm{opacity:0;transition:opacity .5s}#jm .vh.lit .bm{opacity:.75}
+#jm .vh.hk .hn{opacity:1}#jm .hn{opacity:0;transition:opacity .3s}#jm .vh.hk .by{animation:honk .5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-97ms)}@keyframes honk{from{transform:translateY(1.5px)}to{transform:translateY(-2.5px)}}
+#jm .vh.me .ub{opacity:1}#jm .ub{opacity:0}
+#jcap{text-align:center;margin:8px auto 0;font-weight:600;min-height:52px;max-width:56ch;line-height:1.35}
+.tb5{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;font-weight:600;max-width:340px}.tb5 span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:859px){#jcap{min-height:42px;font-size:15px}}
+/* cng */
+#cngs{background:#ff9cbd;--pb:#ff9cbd}
+#cg{width:100%;height:100%;max-height:calc(100svh - 80px);display:block;font:700 24px var(--txt)}
+@media(max-width:640px){#cg{font-size:28px}}
+#cg .bg{transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .4s}#cg .pn{opacity:0;transition:opacity .4s}#cg .pn.on{opacity:1}
+#cg .cz{transition:opacity .4s,transform .5s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i)*18ms)}#cg .cz.off{opacity:.16;transition-delay:0s}
+/* street at night */
+.street{height:520vh;background:#1b1a5e}
+.street>div{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden}
+.street svg.sc{width:100%;height:100%;display:block;position:relative}
+.street .hud .fig{white-space:normal;color:var(--ink);font-size:clamp(28px,3vw,40px);margin:2px 0 6px}
+.street .hud.fin{left:0;right:0;top:auto;bottom:10px;width:auto;background:none;border:0;box-shadow:none;color:var(--paper);text-align:center;padding:0 16px}.fin b{display:none}.street .fin .fig{color:var(--sun)!important}.fin p{max-width:none}
+.rain{position:absolute;inset:-370px -130px 0 0;pointer-events:none;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='360'%3E%3Cg stroke='%23dff3ff' stroke-width='2' stroke-linecap='round' stroke-opacity='.75'%3E%3Cpath d='M30 20l-9 27M96 70l-8 24M58 130l-10 30M112 190l-8 24M22 214l-9 27M76 262l-10 30M44 312l-7 21M104 316l-6 18'/%3E%3C/g%3E%3C/svg%3E");animation:rain .75s linear infinite}
+@keyframes rain{to{transform:translate(-120px,360px)}}
+.hud{z-index:3}
+/* water */
+.wv{animation:wave 2.6s linear infinite}@keyframes wave{to{transform:translateX(-60px)}}
+.lb{animation:bob 2.8s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-2px) rotate(-.4deg)}to{transform:translateY(4px) rotate(.4deg)}}
+.fs{transform-origin:26px 19px;animation:swim .9s ease-in-out infinite alternate}@keyframes swim{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.dp{animation:drop .85s cubic-bezier(.2,.6,.6,1) infinite;animation-delay:calc(var(--i)*-85ms);opacity:0}@keyframes drop{0%{transform:none;opacity:1}45%{transform:translate(calc(var(--x)*.6),var(--y));opacity:1}100%{transform:translate(var(--x),14px);opacity:0}}
+.bb{animation:rise 2.4s ease-in infinite;animation-delay:calc(var(--i)*-400ms)}@keyframes rise{from{transform:none;opacity:.9}to{transform:translate(-14px,-110px);opacity:0}}
+#spl{transition:opacity .35s}
+/* charts */
+.chart{width:100%;height:min(62vh,520px);display:block;overflow:visible;font:600 15px var(--txt)}
+@media(max-width:859px){.pin .chart{height:calc(50svh - 74px)}}
+.ct{font-weight:600;margin-bottom:8px}
+#tip,#stip{min-height:26px;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+#sim{background:#4a1458;color:var(--paper)}
+#sim .calc{margin-top:40px;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+@media(max-width:859px){#sim .calc{grid-template-columns:minmax(0,1fr)}}
+.pre{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pre button{padding:0 18px;border-radius:23px;background:#ffffff1f}.pre button:hover{background:#ffffff38}.pre button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:26px}
+.out dt{font-weight:600;font-size:16px;line-height:1.25}.out dd{font:400 clamp(30px,3.6vw,50px)/1.15 var(--big);white-space:nowrap}
+.out small{font:500 15px/1.3 var(--txt);display:block;white-space:normal;opacity:.85}
+@media(max-width:1000px){.out{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#verdict{background:var(--sun);color:var(--ink);padding:16px 20px;border-radius:6px;font-weight:600;font-size:20px;line-height:1.35;max-width:none;margin-bottom:24px}
+#verdict.bad{background:#ff9d94}
+#sim .chart{height:330px}
+details{margin-top:24px}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;min-width:700px;width:100%}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid #ffffff40}th:first-child{text-align:left}
+
+/* pilot */
+#pilot{background:#ff9c5a}
+.gate{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:44px}
+@media(max-width:859px){.gate{grid-template-columns:minmax(0,1fr)}}
+.gate label{display:grid;grid-template-columns:minmax(0,1fr) auto 74px;gap:16px;align-items:center;padding:16px 0;border-top:3px solid var(--ink);cursor:pointer;line-height:1.3}
+.gate label .fig{font-size:clamp(25px,3vw,42px);text-align:right}
+.gate input{appearance:none;-webkit-appearance:none;margin:0;width:74px;height:44px;border-radius:22px;background:#4b7f92;position:relative;cursor:pointer}
+.gate input::after{content:"";position:absolute;top:5px;left:5px;width:34px;height:34px;border-radius:50%;background:var(--paper);transition:transform .2s}
+.gate input:checked{background:var(--blue)}.gate input:checked::after{transform:translateX(30px)}
+#sig{border:4px solid var(--ink);background:var(--red);color:var(--paper);border-radius:10px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:320px;transition:background-color .3s}
+#sig.go{background:var(--blue)}#sig .fig{font-size:clamp(64px,8vw,116px);line-height:1}#sig svg{width:100%;height:190px;display:block;overflow:visible}#sig .q{transition:transform .6s cubic-bezier(.3,1.4,.4,1),opacity .4s;transform:rotate(var(--r))}#sig .q.off{transform:rotate(0deg);opacity:.35}
+#sig p{font-weight:600;font-size:19px}
+
+/* answer */
+#answer{background:linear-gradient(#6a2272,#1b1a5e);color:var(--paper)}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px);margin-top:48px}
+.qa h3{margin:2px 0 10px;font-size:clamp(34px,4vw,56px)}.qa b{font-size:20px}
+.lim{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,4vw,60px);margin-top:clamp(56px,7vw,96px)}
+.lim ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}
+@media(max-width:859px){.qa,.lim{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.lim ul{grid-template-columns:minmax(0,1fr)}}
+.lim li b{display:block}
+footer{background:var(--ink);color:var(--paper)}
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+@media(max-width:859px){footer .in{grid-template-columns:minmax(0,1fr)}}
+footer li{padding:6px 0;font-size:16px;overflow-wrap:anywhere}footer h3{margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe6ee"/><stop offset="1" stop-color="#4d8aa3"/></linearGradient>
+<clipPath id="bc"><path d="M22 30Q22 10 44 10H560Q590 10 594 38L604 236Q605 262 582 262H34Q12 262 12 240Z"/></clipPath>
+</defs>
+<symbol id="bus" viewBox="0 0 620 306">
+ <ellipse cx="310" cy="298" rx="300" ry="8" fill="#00000050"/>
+ <g clip-path="url(#bc)"><rect width="620" height="270" fill="#e01e5a"/><rect y="108" width="620" height="38" fill="#ffc914"/><rect y="214" width="620" height="62" fill="#1f2f9c"/><rect width="620" height="22" fill="#17b3ae"/><path d="M0 22H620M0 108H620M0 146H620M0 214H620" stroke="#1d0f1c" stroke-width="4"/>
+ <path d="M0 22q10 16 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="#ffc914" stroke="#1d0f1c" stroke-width="2.500"/>
+ <use href="#lotus" x="136" y="216" width="76" height="46"/><use href="#lotus" x="226" y="216" width="76" height="46"/><use href="#lotus" x="300" y="216" width="76" height="46"/><use href="#lotus" x="528" y="216" width="70" height="44"/></g><path d="M22 30Q22 10 44 10H560Q590 10 594 38L604 236Q605 262 582 262H34Q12 262 12 240Z" fill="none" stroke="#1d0f1c" stroke-width="5"/>
+ <g fill="url(#gl)" stroke="#1d0f1c" stroke-width="3.500"><rect x="42" y="36" width="74" height="66" rx="7"/><rect x="124" y="36" width="74" height="66" rx="7"/><rect x="206" y="36" width="74" height="66" rx="7"/><rect x="288" y="36" width="74" height="66" rx="7"/><rect x="370" y="36" width="74" height="66" rx="7"/><rect x="452" y="36" width="74" height="66" rx="7"/><path d="M536 36H566Q576 36 577 46L581 102H536Z"/>
+ <rect x="42" y="150" width="74" height="60" rx="7"/><rect x="206" y="150" width="74" height="60" rx="7"/><rect x="288" y="150" width="74" height="60" rx="7"/><rect x="370" y="150" width="74" height="60" rx="7"/><path d="M536 150H584L589 214H536Z"/></g>
+ <g fill="#27333f"><path d="M58 102v-14a13 13 0 0 1 6-11a12 12 0 1 1 15 0a13 13 0 0 1 9 11v14zM222 102v-14a13 13 0 0 1 6-11a12 12 0 1 1 15 0a13 13 0 0 1 9 11v14zM388 102v-14a13 13 0 0 1 6-11a12 12 0 1 1 15 0a13 13 0 0 1 9 11v14zM304 210v-14a13 13 0 0 1 6-11a12 12 0 1 1 15 0a13 13 0 0 1 9 11v14zM222 210v-14a13 13 0 0 1 6-11a12 12 0 1 1 15 0a13 13 0 0 1 9 11v14zM545 214v-15a13 13 0 0 1 6-11a12 12 0 1 1 15 0a13 13 0 0 1 9 11v15z"/></g>
+ <g fill="#ffffff50"><path d="M50 102L74 36H92L68 102zM296 102L320 36H338L314 102zM378 210L400 150H418L396 210zM460 102L484 36H496L472 102z"/></g>
+ <rect x="124" y="146" width="74" height="114" rx="5" fill="#9c0f3d" stroke="#1d0f1c" stroke-width="3.500"/><rect x="129" y="151" width="30" height="104" rx="3" fill="url(#gl)"/><rect x="163" y="151" width="30" height="104" rx="3" fill="url(#gl)"/>
+ <rect x="452" y="146" width="74" height="114" rx="5" fill="#9c0f3d" stroke="#1d0f1c" stroke-width="3.500"/><rect x="458" y="151" width="62" height="104" rx="3" fill="#2c1a1e"/><rect x="497" y="178" width="17" height="27" rx="3" fill="#ffc83a"/><rect x="500" y="182" width="11" height="12" fill="#fff"/>
+ <text x="288" y="137" text-anchor="middle" font-family="Baloo Da 2,Anek Bangla,Noto Sans Bengali,sans-serif" font-weight="800" font-size="30" fill="#1d0f1c">ঢাকার বাস</text>
+ <rect x="590" y="222" width="12" height="16" rx="3" fill="#fff1a8"/><rect x="10" y="222" width="8" height="18" rx="2" fill="#ff8a5c"/>
+ <g><circle cx="98" cy="262" r="35" fill="#231f20"/><circle cx="98" cy="262" r="18" fill="#ffc914"/><path d="M98 247v30M83 262h30" stroke="#e01e5a" stroke-width="6" style="transform:rotate(var(--wh,0deg));transform-origin:98px 262px"/><circle cx="410" cy="262" r="35" fill="#231f20"/><circle cx="410" cy="262" r="18" fill="#ffc914"/><path d="M410 247v30M395 262h30" stroke="#e01e5a" stroke-width="6" style="transform:rotate(var(--wh,0deg));transform-origin:410px 262px"/></g>
+</symbol>
+<symbol id="cng" viewBox="0 0 220 170"><ellipse cx="112" cy="163" rx="102" ry="5" fill="#00000050" stroke="none"/><g stroke="#1d0f1c" stroke-width="4" stroke-linejoin="round"><path d="M16 134L18 60Q20 16 64 14H132Q160 16 176 62L200 92Q210 104 208 134Z" fill="#0c8a55"/><path d="M18 50Q24 14 64 12H132Q152 14 162 34H18Z" fill="#075c38"/><path d="M52 46H104V112H52Z" fill="#17322a"/><path d="M114 46H144L166 84V112H114Z" fill="url(#gl)"/><g stroke="#ffc914" stroke-width="2.500"><path d="M52 68H104M52 90H104M69 46V112M87 46V112"/></g><path d="M126 112V96Q128 82 139 82T152 96V112Z" fill="#27333f"/><path d="M16 118H208" stroke="#ffc914" stroke-width="7"/><rect x="198" y="100" width="13" height="14" rx="3" fill="#fff1a8"/></g><rect x="22" y="70" width="22" height="22" fill="#fff" stroke="#1d0f1c" stroke-width="2"/><path d="M25 73h6v6h-6zM35 73h6v6h-6zM25 83h6v6h-6zM34 82h3v3h-3zM38 86h3v3h-3z" fill="#1d0f1c"/><circle cx="52" cy="140" r="22" fill="#231f20"/><circle cx="52" cy="140" r="11" fill="#ffc914"/><path d="M52 131V149M43 140H61" stroke="#e01e5a" stroke-width="4" style="transform:rotate(var(--wh,0deg));transform-origin:52px 140px"/><circle cx="178" cy="140" r="22" fill="#231f20"/><circle cx="178" cy="140" r="11" fill="#ffc914"/><path d="M178 131V149M169 140H187" stroke="#e01e5a" stroke-width="4" style="transform:rotate(var(--wh,0deg));transform-origin:178px 140px"/></symbol>
+<symbol id="rick" viewBox="0 0 270 190"><ellipse cx="140" cy="184" rx="126" ry="5" fill="#00000050"/><g><circle cx="68" cy="142" r="38" fill="none" stroke="#1d0f1c" stroke-width="7"/><path d="M30 142H106M68 104V180M41 115L95 169M95 115L41 169" stroke="#8b7d78" stroke-width="2" style="transform:rotate(var(--wh,0deg));transform-origin:68px 142px"/><circle cx="68" cy="142" r="6" fill="#ffc914" stroke="#1d0f1c" stroke-width="3"/></g><g><circle cx="222" cy="142" r="38" fill="none" stroke="#1d0f1c" stroke-width="7"/><path d="M184 142H260M222 104V180M195 115L249 169M249 115L195 169" stroke="#8b7d78" stroke-width="2" style="transform:rotate(var(--wh,0deg));transform-origin:222px 142px"/><circle cx="222" cy="142" r="6" fill="#ffc914" stroke="#1d0f1c" stroke-width="3"/></g><g stroke="#1d0f1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M68 142H148L132 96M148 142L200 92L222 142M132 96L200 92" fill="none" stroke-width="7"/><path d="M196 74L202 98M190 72H206" fill="none" stroke-width="6"/><path d="M22 92Q10 20 82 16L116 40Q76 46 74 92Z" fill="#e01e5a"/><path d="M36 92Q28 34 92 24M54 92Q50 42 104 32" fill="none"/><path d="M18 88H122V104Q120 126 98 128H42Q22 126 18 104Z" fill="#1f2f9c"/><path d="M22 104H120" stroke="#ffc914" stroke-width="7"/><path d="M126 88Q144 78 156 88L168 122 154 150H142L148 122Z" fill="#1f2f9c"/><path d="M142 142H162V150H142Z" fill="#b87650"/><path d="M128 90Q136 50 160 44L172 58 152 92Z" fill="#fff4da"/><path d="M164 58L194 78" stroke="#1d0f1c" stroke-width="13"/><path d="M164 58L194 78" stroke="#b87650" stroke-width="7"/></g><circle cx="172" cy="32" r="13" fill="#b87650"/><path d="M159 32Q157 15 173 16T185 29Q176 23 167 24T159 32Z" fill="#231f20"/><path d="M158 27Q172 18 186 26" stroke="#ff7a1a" stroke-width="6" fill="none"/><use href="#lotus" x="46" y="96" width="50" height="30"/></symbol>
+<symbol id="batt" viewBox="0 0 270 190"><ellipse cx="140" cy="184" rx="126" ry="5" fill="#00000050"/><g stroke="#1d0f1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M60 146H190L212 92" fill="none" stroke-width="9"/><path d="M186 86Q212 72 222 92L236 134H214Z" fill="#ff7a1a"/><path d="M22 92Q10 20 82 16L116 40Q76 46 74 92Z" fill="#17b3ae"/><path d="M36 92Q28 34 92 24M54 92Q50 42 104 32" fill="none"/><path d="M18 88H122V104Q120 126 98 128H42Q22 126 18 104Z" fill="#e01e5a"/><path d="M22 104H120" stroke="#ffc914" stroke-width="7"/><path d="M104 118H166V148H104Z" fill="#ffc914"/><path d="M136 121L126 135H135L131 146 145 130H136L141 121Z" fill="#1d0f1c" stroke-width="1"/><path d="M132 104H168L182 142H168L156 120H132Z" fill="#1f2f9c"/><path d="M130 106Q134 62 154 58L170 70 160 108Z" fill="#8a2e8f"/><path d="M162 72L200 84" stroke-width="13"/><path d="M162 72L200 84" stroke="#b87650" stroke-width="7"/><path d="M192 76H210" stroke-width="6"/><circle cx="226" cy="98" r="8" fill="#fff1a8"/></g><circle cx="162" cy="44" r="13" fill="#b87650"/><path d="M149 44Q147 27 163 28T175 41Q166 35 157 36T149 44Z" fill="#231f20"/><circle cx="62" cy="154" r="28" fill="#231f20"/><circle cx="62" cy="154" r="14" fill="#ffc914"/><path d="M62 142V166M50 154H74" stroke="#e01e5a" stroke-width="4" style="transform:rotate(var(--wh,0deg));transform-origin:62px 154px"/><circle cx="226" cy="154" r="28" fill="#231f20"/><circle cx="226" cy="154" r="14" fill="#ffc914"/><path d="M226 142V166M214 154H238" stroke="#e01e5a" stroke-width="4" style="transform:rotate(var(--wh,0deg));transform-origin:226px 154px"/></symbol>
+<symbol id="boat" viewBox="0 0 320 150"><g stroke="#1d0f1c" stroke-width="4" stroke-linejoin="round"><path d="M44 34H252L274 88H44Z" fill="#fff4da"/><path d="M34 22H256Q264 22 266 36H34Z" fill="#e01e5a"/><path d="M60 46H96V80H60zM108 46H144V80H108zM156 46H192V80H156zM204 46H244L256 80H204z" fill="url(#gl)"/><g fill="#27333f" stroke="none"><path d="M68 78V70a10 10 0 1 1 20 0v8zM164 78V70a10 10 0 1 1 20 0v8zM214 78V70a10 10 0 1 1 20 0v8z"/></g><path d="M6 86H314Q304 128 262 134H50Q14 128 6 86Z" fill="#ff7a1a"/><path d="M10 100H310" stroke="#ffc914" stroke-width="8"/><path d="M52 22V4L78 11 52 17" fill="#0c8a55"/></g><use href="#lotus" x="136" y="104" width="50" height="28"/></symbol>
+<symbol id="metro" viewBox="0 0 460 130"><g stroke="#1d0f1c" stroke-width="4" stroke-linejoin="round"><path d="M6 18H392Q436 24 450 84V108H6Z" fill="#e4ebee"/><path d="M6 84H450V96H6Z" fill="#0c8a55"/><path d="M6 96H450V108H6Z" fill="#e01e5a"/><path d="M26 34H86V68H26zM148 34H208V68H148zM270 34H330V68H270zM394 34Q420 38 432 70H394z" fill="url(#gl)"/><path d="M98 30H136V96H98zM220 30H258V96H220zM342 30H380V96H342z" fill="#b9c8ce"/><path d="M117 30V96M239 30V96M361 30V96" stroke-width="3"/></g><g fill="#231f20"><circle cx="70" cy="114" r="10"/><circle cx="102" cy="114" r="10"/><circle cx="340" cy="114" r="10"/><circle cx="372" cy="114" r="10"/></g></symbol>
+<symbol id="lotus" viewBox="-60 -62 120 72"><g stroke="#1d0f1c" stroke-width="2.500" stroke-linejoin="round"><path d="M0 0C-30 6-56-6-58-26C-38-28-14-18 0 0C14-18 38-28 58-26C56-6 30 6 0 0Z" fill="#ff9cbd"/><path d="M0 0C-26-4-44-24-40-46C-20-42-4-22 0 0C4-22 20-42 40-46C44-24 26-4 0 0Z" fill="#ff5c93"/><path d="M0 2C-20-14-20-42 0-58C20-42 20-14 0 2Z" fill="#fff4da"/><path d="M0 2C-9-12-9-28 0-40C9-28 9-12 0 2Z" fill="#ffc914" stroke-width="1.500"/></g></symbol>
+<g id="fb"><path d="M0 26V200" stroke="#0a5c3b" stroke-width="4"/><path d="M0-60C34-34 38 14 0 42C-38 14-34-34 0-60Z" fill="var(--c)" stroke="#1d0f1c" stroke-width="3.500"/><path d="M0-42C23-24 26 8 0 28C-26 8-23-24 0-42Z" fill="var(--d)"/><ellipse cy="-4" rx="15" ry="19" fill="#ffc914" stroke="#1d0f1c" stroke-width="2"/><path d="M0-14C10-20 15-4 0 11C-15-4-10-20 0-14Z" fill="#1f2f9c"/></g>
+<g id="fp"><path d="M0 26V200" stroke="#7fd4cc" stroke-width="3"/><path d="M0-60C34-34 38 14 0 42C-38 14-34-34 0-60Z" fill="#a9e3da" stroke="#0f7f7c" stroke-width="2.500"/><ellipse cy="-4" rx="15" ry="19" fill="none" stroke="#0f7f7c" stroke-width="2"/></g>
+<symbol id="fish" viewBox="0 0 120 54"><g stroke="#1d0f1c" stroke-width="3" stroke-linejoin="round"><path d="M84 27L116 6Q108 27 116 48Z" fill="#ff7a1a"/><path d="M4 28Q40-10 92 27Q40 62 4 28Z" fill="#ffc914"/><path d="M30 12Q42 28 30 43M46 9Q58 28 46 46M62 13Q72 28 62 42" fill="none" stroke="#e01e5a"/><circle cx="18" cy="25" r="3.500" fill="#1d0f1c"/></g></symbol>
+</svg>
+
+<nav aria-label="Story stops"><b>EkPass</b><div id="clk" aria-hidden="true"><svg viewBox="-18 -18 36 36"><clipPath id="cc"><circle r="15"/></clipPath><circle r="16" id="cs" stroke="#1d0f1c" stroke-width="3"/><g clip-path="url(#cc)"><circle id="co" r="6"/></g></svg><span><span id="cd">Day 1, </span><span id="ch">6:40 am</span></span></div><div id="route"><div id="done"></div><svg id="nb" viewBox="0 0 42 28"><path d="M3 3H37L39 24H3Z" fill="#e01e5a" stroke="#1d0f1c" stroke-width="2"/><path d="M7 7H35V11.500H7zM7 16H35V20H7z" fill="#bfe6ee"/><path d="M4 13.700H38" stroke="#ffc914" stroke-width="2.500"/><circle cx="11" cy="24.500" r="3.200"/><circle cx="31" cy="24.500" r="3.200"/></svg></div></nav>
+<main>
+<section id="start" data-stop="Start">
+ <div class="top"><div class="logo" aria-hidden="true">EkPass</div><h1>Cashless travel for Dhaka, starting with its buses, painted from our own numbers</h1></div>
+ <svg id="fan" viewBox="-600 -585 1200 600" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A red Dhaka bus with a peacock tail of 111 feathers. 78 are bright and 33 are pale."></svg>
+ <div class="cap"><p>111 feathers, one for each commuter we asked. The 78 bright ones would use one card or app for every ride.</p><p>BBA in Business Analytics capstone, AIUB, 2026</p></div>
+</section>
+
+<section id="cash" class="band" data-stop="Cash"><i class="fr" style="--f:#e01e5a"></i>
+ <div class="in pay">
+  <div class="stack"><h2>The fare is <span style="white-space:nowrap">Tk 25.</span> Try to pay it.</h2><p class="lead">You are Rafi, a student. It is 7:50 in the morning and class starts at 8:30. Your pocket has two notes and a phone with plenty of money in it. Pick one and hand it over.</p><p>The word for small change is bhangti. Of the 55 drivers and crew we asked, 85.5% have trouble with it every day.</p></div>
+  <div><div class="say"><svg viewBox="0 0 104 170" aria-hidden="true"><path d="M8 170V118Q10 88 52 86T96 118V170Z" fill="#1f2f9c" stroke="#1d0f1c" stroke-width="3"/><path d="M40 70H64V94Q52 104 40 94Z" fill="#9c6242"/><ellipse cx="52" cy="50" rx="25" ry="30" fill="#b87650"/><path d="M26 46Q22 14 54 14T79 46Q72 32 54 32T26 46Z" fill="#231f20"/><path d="M42 63Q52 69 62 63" stroke="#5a2f1c" stroke-width="3" fill="none"/><circle cx="43" cy="49" r="3"/><circle cx="62" cy="49" r="3"/><path d="M22 104L74 170H60L16 114Z" fill="#6b4a2f"/><rect x="62" y="132" width="34" height="26" rx="4" fill="#8a6240"/></svg><div class="bub" id="bub" aria-live="polite"><strong>ভাড়া দেন</strong>“Fare, please.”</div><svg class="rf pr" id="rfc" data-m="ok" viewBox="-56 -238 104 170" aria-hidden="true"></svg></div>
+  <div class="hand"><button class="n1000" id="pay1000">Tk 1,000<small>Fresh from the ATM</small></button><button class="n500" id="pay500">Tk 500<small>Your smallest note</small></button><button class="ph" id="payph">Phone<small>Money in a mobile wallet</small></button><button class="n100" id="payday">A friend<small>Ask them for Tk 25</small></button></div></div>
+ </div>
+</section>
+
+<section id="ppl"><div class="scr"><div class="pin"><svg id="quilt" viewBox="-500 -500 1000 1000" role="img" aria-label="111 stitched flowers in a circle, one for each commuter"></svg><p id="pcap" aria-live="polite"></p></div>
+<ol class="steps" data-for="ppl">
+<li><h2>111 commuters, stitched like a nakshi kantha</h2><p>Rafi is made up, but these people are real. Each flower is one commuter from our November 2026 survey, sewn from their answers. Tap a flower to read it.</p><div class="how" id="how"></div><p class="note">About 87% were students, so they do not speak for all of Dhaka.</p></li>
+<li><p class="fig">70.3%</p><h3>have trouble with exact change</h3><p>78 of 111 people. The blue ring marks them. It was the most common headache.</p></li>
+<li><p class="fig">64.5%</p><h3>get stuck with money, but no cash</h3><p>69 of the 107 people we asked. It happens to them a few times a year or more, with money sitting in a bank or wallet. Look for the yellow heart.</p></li>
+<li><p class="fig">44.1%</p><h3>lose more than 3 minutes a trip</h3><p>49 of 111 lose that time to tickets or change. They have the green leaves.</p></li>
+<li><p class="fig">70.3%</p><h3>would use one card or app</h3><p>78 people scored it 4 or 5 out of 5. These are the bright feathers from the first page. The more often cash annoys someone, the more likely they are to say yes.</p></li>
+</ol></div></section>
+
+<section id="ways" class="band"><div class="in">
+ <div class="stack"><h2>A trip in Dhaka is more than a bus</h2><p class="lead">Each vehicle drives as far as the number of commuters who use it on a normal trip. Rickshaws win easily. 67 of the 111 people combine two or more kinds of transport, so they pay more than once.</p></div>
+ <ol class="lanes" id="lanes"><li class="lane"><span class="nm">Rickshaw</span><div style="--v:87;--c:#e01e5a"><i></i><span><svg viewBox="0 0 270 190" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#rick"/></svg><b>87</b></span></div></li><li class="lane"><span class="nm">Bus</span><div style="--v:50;--c:#ffc914"><i></i><span><svg viewBox="0 0 620 306" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#bus"/></svg><b>50</b></span></div></li><li class="lane"><span class="nm">On foot</span><div style="--v:50;--c:#fff4da"><i></i><span><svg class="pr" data-m="ok" viewBox="-60 -238 120 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><b>50</b></span></div></li><li class="lane"><span class="nm">Metro</span><div style="--v:37;--c:#0c8a55"><i></i><span><svg viewBox="0 0 460 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#metro"/></svg><b>37</b></span></div></li><li class="lane"><span class="nm">CNG</span><div style="--v:37;--c:#0c8a55"><i></i><span><svg viewBox="0 0 220 170" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#cng"/></svg><b>37</b></span></div></li><li class="lane wt"><span class="nm">Water taxi</span><div style="--v:11;--c:#ff7a1a"><i></i><span><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#boat"/></svg><b>11</b></span></div></li></ol>
+ <p class="note" style="margin-top:18px">People could name more than one. “Rickshaw” covers cycle and battery rickshaws.</p>
+</div></section>
+
+<section id="jam" data-stop="Drivers"><i class="fr" style="--f:#2cc4bd"></i><div class="scr"><div class="pin"><svg id="jm" viewBox="0 0 800 800" role="img" aria-label="A traffic jam of 55 vehicles, one for each person we asked: 10 buses, 15 CNGs, 12 cycle rickshaws, 8 battery rickshaws and 10 water taxis"></svg><p id="jcap" aria-live="polite"></p></div>
+<ol class="steps" data-for="jam">
+<li><h2>So we asked the people in the jam</h2><p>By late afternoon Rafi is stuck in traffic. Every vehicle here is one real person we asked in November 2026: drivers, pullers, conductors and a few owners. Tap one to read the answers.</p><div class="tb5"><span>CNGs</span><span>15</span><span>Cycle rickshaws</span><span>12</span><span>City buses</span><span>10</span><span>Water taxis</span><span>10</span><span>Battery rickshaws</span><span>8</span></div></li>
+<li><p class="fig">85.5%</p><h3>have small-change trouble every day</h3><p>47 of 55 are honking. It is all 8 battery rickshaws, 11 of 12 cycle rickshaws, 13 of 15 CNGs, 9 of 10 buses and 6 of 10 water taxis.</p></li>
+<li><p class="fig">67.3%</p><h3>would take digital fares, if it is free</h3><p>37 of 55 have their lights on. CNGs are keenest with 14 of 15, then water taxis with 8 of 10, battery rickshaws with 6 of 8 and buses with 7 of 10.</p></li>
+<li><p class="fig">2 of 12</p><h3>cycle-rickshaw pullers want it</h3><p>9 of the 12 turned down both options we offered. We will not push it on them. Cash stays, and no rider is refused for paying with it.</p></li>
+<li><h2>Buses first, CNGs later</h2><p>Buses start in 2027, because one contract covers many of them. CNGs follow from 2031. Rickshaws and water taxis are in our survey, but not in our money plan.</p><p class="note">Each group has only 8 to 15 people, so read these as a direction, not an exact share.</p></li>
+</ol></div></section>
+
+<section id="stuck" class="street"><div><svg class="sc" role="img" aria-label="A bus stop at night in the rain. The conductor refuses a phone payment, the last bus leaves, and Rafi walks home."></svg><i class="rain"></i><div class="hud"><b></b><p class="fig"></p><p></p></div></div></section>
+
+<section id="india" class="band" data-stop="India"><i class="fr" style="--f:#2b1a2a"></i><div class="in">
+ <div class="stack"><h2>A small Indian startup had already met this problem</h2><p class="lead">At home, Rafi looks for anyone who has fixed this, and finds Chalo. It did not buy buses. It went to the companies that ran them and gave them ticket machines, tap cards and live tracking. The bus company paid, not the passenger.</p></div>
+ <ol class="line"><li><p class="fig">2014</p><b>Chalo starts</b><p>Sells to bus firms, owns no buses</p></li><li><p class="fig">2021</p><b>Mumbai joins</b><p>BEST, the city’s public bus company, starts using its app and card</p></li><li><p class="fig">2023</p><b>$119M raised</b><p>Total money raised by May</p></li><li><p class="fig">2025</p><b>66+ cities</b><p>Over 15,000 buses on its live tracking</p></li></ol>
+ <div class="ba"><figure><h3>BEST’s daily riders</h3><div class="bars"><div style="height:71.4%">100<span>Before</span></div><div style="height:100%">140<span>After launch</span></div></div></figure><figure><h3>BEST’s daily revenue</h3><div class="bars"><div style="height:71.4%">100<span>Before</span></div><div style="height:92.9%">130<span>After a year</span></div></div></figure>
+ <div class="stack"><h3>Solve the bus company’s problem first, and grow slowly</h3><p>Chalo was not the only cause. BEST also added services, and people were travelling again after COVID.</p><p>Chalo also lost ₹135.7 crore on ₹137.5 crore of income in its 2024 financial year. That is why our plan moves in steps.</p></div></div>
+</div></section>
+
+<section id="wallet" data-s="0" data-stop="Wallet"><div class="scr"><div class="pin"><div class="kit">
+ <div class="phone"><div class="scrn"><b>EkPass</b><div class="bal" id="bal"><span id="bl">Balance</span><span class="fig" id="bv">Tk 100</span></div><button id="scan">Scan to pay <span>Tk 25</span></button><button id="topup">Top up <span>Tk 100</span></button><button id="emer">Emergency ride</button><ul id="hist"></ul></div></div>
+ <div><div class="rd" id="rd"><div class="rs" aria-live="polite"><span>Bus reader</span><span class="fig" id="rt">Ready</span><span id="rm">Card, QR, Rapid Pass or cash</span></div><svg viewBox="0 0 66 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M16 12q6 8 0 16M29 7q10 13 0 26M42 2q14 18 0 36"/></svg></div>
+ <div class="rep"><b>Bus company’s report</b><div><span>Digital fares</span><span id="rn">0</span></div><div><span>Recorded</span><span id="rv">Tk 0</span></div></div></div>
+</div></div>
+<ol class="steps" data-for="wallet">
+<li><svg class="who pr" data-m="ok" viewBox="-70 -236 150 240" aria-hidden="true"></svg><h2>The same day again, now with EkPass</h2><p>Rafi gives the conductor a Tk 100 note, who loads it into his wallet. He could also use an EkPass counter, a bank transfer, or bKash and Nagad as a backup.</p><p class="note">The wallet in the picture works, so press its buttons.</p></li>
+<li><h3>At 7:50 he scans, and the fare is paid</h3><p>Tk 25 leaves his wallet, with nothing extra on a normal fare. A tap card costs about Tk 50, only if he wants one.</p><p>Riders without EkPass can use any QR app or cash. Rapid Pass works too, once DTCA agrees.</p></li>
+<li><h3>The bus company sees every fare</h3><p>The reader records each ticket. A daily report shows the fares bus by bus, so the owner can check the cash against the tickets.</p></li>
+<li><svg class="who pr" data-m="sad" viewBox="-70 -236 150 240" aria-hidden="true"></svg><h2>At 9:40 pm, the wallet is empty</h2><p>He took four buses today, and he has no cash either. With an emergency ride he still gets home. He now owes the Tk 25 fare plus Tk 2.</p><p>Only one unpaid ride is allowed at a time, and our licensed partner must approve this feature.</p></li>
+<li><svg class="who pr" data-m="joy" viewBox="-70 -236 150 240" aria-hidden="true"></svg><h3>The next morning, a top-up settles it</h3><p>He adds Tk 100, Tk 27 is taken, and Tk 73 is left.</p><p>EkPass never holds his money. A licensed bank or wallet company does, because a licence of our own would need Tk 20 crore.</p></li>
+</ol></div></section>
+
+<section id="coins" data-stop="Price"><i class="fr" style="--f:#ff9c5a"></i><div class="scr"><div class="pin"><svg id="pot" viewBox="0 0 800 740" preserveAspectRatio="xMidYMid meet" role="img" aria-label="100 coins, each one taka of bus fares, moving between the owner’s cash box, a drain, EkPass and the crew"></svg></div>
+<ol class="steps" data-for="coins">
+<li><h2>Now follow Tk 100 of fares</h2><p>Rafi and three others put Tk 100 into a BRTC bus. How much of it reaches the company?</p></li>
+<li><p class="fig">Tk 15</p><h3>goes down the drain</h3><p>Some cash never reaches the owner. We assume 15 in every 100. Nobody has measured it recently, so the pilot must.</p></li>
+<li><p class="fig">Tk 7</p><h3>comes back with EkPass</h3><p>When 40% of fares are digital, 6 of those 15 coins are caught, because every digital ticket is recorded. Another 1 is saved on paper and cash handling. The rest of the cash still leaks.</p></li>
+<li><p class="fig">Tk 3</p><h3>pays for EkPass</h3><p>That is Tk 3,000 a month for each bus, plus Tk 1 for each digital ticket. The first three months are free, and the rider pays nothing extra. About 1 more goes to the crew as a bonus.</p></li>
+<li><p class="fig">Tk 3</p><h3>is left as the bus company’s gain</h3><p>On one bus that is about Tk 7,014 a month. No operator has agreed to this price yet.</p></li>
+</ol></div></section>
+
+<section id="deal" class="band"><i class="fr" style="--f:#0c8a55"></i><div class="in">
+ <div class="calc" style="margin-top:0"><div class="stack"><h2>Would you say yes, if it were your bus?</h2><p>Some cash fares never reach the owner. If digital tickets bring part of that money back, the fee pays for itself. Move the sliders for one BRTC bus.</p>
+ <div><label for="dRec">Lost fares recovered <output id="oRec">15%</output></label><input type="range" id="dRec" min="0" max="25" value="15"></div>
+ <div><label for="dDig">Fares paid digitally <output id="oDig">40%</output></label><input type="range" id="dDig" min="10" max="50" step="5" value="40"></div>
+ <p class="note">15% is our assumption, not a measured result, and no operator has agreed to this price. The pilot will test both. Fares of Tk 2,21,000 a month per bus are our estimate.</p></div>
+ <div><p class="ct" id="gl1">BRTC keeps this much more, per bus each month</p><p class="fig" id="gain">Tk 7,014</p><div class="wf" id="wf" style="margin-top:22px"></div><p id="be" style="margin-top:16px;font-weight:600"></p></div></div>
+</div></section>
+
+<section id="grow" data-stop="Growth"><i class="fr" style="--f:#ffc914"></i><div class="scr"><div class="pin"><svg id="rings" viewBox="-420 -420 840 840" role="img" aria-label="Buses in six rings like the rings of a tree, one ring for each year from 2027 to 2032"></svg><p class="key"><span><i style="background:#ff5c93"></i>BRTC</span><span><i style="background:#ffc914"></i>Private</span><span>One shape is 10 buses, one ring is a year</span></p></div>
+<ol class="steps" data-for="grow">
+<li><p class="fig">20</p><h3>buses in 2027</h3><p>A six-month pilot on BRTC electric buses. Everything after this happens only if the pilot passes.</p></li>
+<li><p class="fig">130</p><h3>in 2028</h3><p>100 BRTC buses and a trial with 30 private ones.</p></li>
+<li><p class="fig">360</p><h3>in 2029</h3><p>Private buses grow only if the trial company signs and pays.</p></li>
+<li><p class="fig">720</p><h3>in 2030</h3><p>480 of them are private. BRTC reaches 240.</p></li>
+<li><p class="fig">1,120</p><h3>in 2031</h3><p>The first year with a profit. CNG auto-rickshaws start joining, 200 at first.</p></li>
+<li><p class="fig">1,500</p><h3>in 2032</h3><p>300 BRTC and 1,200 private buses, with about 34,700 wallet users.</p><p class="note">These are targets for the end of each year, not signed contracts.</p></li>
+</ol></div></section>
+
+<section id="cngs" data-stop="CNG"><i class="fr" style="--f:#1f2f9c"></i><div class="scr"><div class="pin"><svg id="cg" viewBox="0 0 800 740" role="img" aria-label="A green CNG auto-rickshaw with a QR sticker, what its owner would pay, and the number of CNGs from 2031 to 2036"></svg></div>
+<ol class="steps" data-for="cng">
+<li><h2>Then the CNGs join, from 2031</h2><p>The rider scans a QR sticker, so no reader is needed. Of the 15 people we asked, 14 would take digital fares if it is free, but only one would pay even a small fee. So the driver pays nothing.</p></li>
+<li><p class="fig">Tk 230</p><h3>a month, paid by the owner</h3><p>That is Tk 100 for each CNG, plus Tk 1 for each of about 130 digital trips. It comes to about Tk 9 a working day. We have not asked any owner about this price yet.</p></li>
+<li><p class="fig">Tk 500</p><h3>of the daily rent is covered by scans</h3><p>Drivers report paying about Tk 1,200 a day to rent a CNG. Digital fares go towards that rent first, and the driver keeps the rest. This is our estimate at 25% digital use.</p></li>
+<li><p class="fig">200</p><h3>CNGs in 2031</h3><p>Owners must be signed up in small groups, so we wait until the bus business is expected to make a profit. CNGs lose a little money until 2033.</p></li>
+<li><p class="fig">3,000</p><h3>CNGs in 2036</h3><p>That is about one in five of Dhaka’s 15,696 registered CNGs. They make money from 2034 and bring about 6% of our income.</p><p class="note">These are targets, not signed contracts.</p></li>
+</ol></div></section>
+
+<section id="money" data-stop="Money"><div id="sea"><svg id="flood" role="img" aria-label="A road shaped like the plan’s cash. It sinks under flood water to minus 4.98 crore taka in 2030, comes out of the water in 2033 and climbs to 14.54 crore by 2036."></svg>
+<i class="rain"></i><div id="hud" class="hud"><b id="hy">2027</b><p class="fig" id="hv">Tk 0 crore</p><p id="ht"></p></div></div></section>
+
+<section id="sim" class="band"><i class="fr" style="--f:#3a1430"></i><div class="in">
+ <div class="stack"><h2>Now try to flood our plan</h2><p class="lead">This is the real ten-year model from our Excel file, with the same formulas. Pick a problem, or move the sliders.</p></div>
+ <div class="pre" id="pre"></div>
+ <div class="calc"><div id="sl"></div><div><p id="verdict" aria-live="polite"></p><dl class="out" id="out"></dl><p class="ct">All cash in and out so far, Tk crore</p><svg class="chart" id="c2" role="img" aria-label="The road for your settings, with flood water wherever the plan has not earned its money back"></svg><p id="stip"></p></div></div>
+ <details><summary>See the yearly numbers</summary><div class="scroll"><table id="tb"></table></div></details>
+</div></section>
+
+<section id="pilot" class="band" data-stop="Pilot"><i class="fr" style="--f:#4a1458"></i><div class="in">
+ <div class="stack"><h2>So we ask for 20 buses first</h2><p class="lead">From July to December 2027, on BRTC electric buses, for Tk 1.4 crore. Four tests decide what happens next. Switch one off to see.</p></div>
+ <div class="gate"><div id="tests"><label for="t1"><span>Buses that record every trip</span><span class="fig">9 in 10</span><input type="checkbox" id="t1" checked></label><label for="t2"><span>Fares paid digitally</span><span class="fig">15%</span><input type="checkbox" id="t2" checked></label><label for="t3"><span>Income per bus</span><span class="fig">+5%</span><input type="checkbox" id="t3" checked></label><label for="t4"><span>BRTC’s decision</span><span class="fig">Paid contract</span><input type="checkbox" id="t4" checked></label></div>
+ <div id="sig" class="go" aria-live="polite"><svg id="tail" viewBox="-210 -190 420 200" aria-hidden="true"></svg><p id="sh">All four pass</p><p class="fig" id="sw">Grow</p><p id="sp"></p></div></div>
+ <p style="margin-top:34px">Before that, from January to June 2027, we meet BRTC, find a licensed partner, write to Bangladesh Bank and test five readers. If the electric buses come late, we test on BRTC buses already running.</p>
+</div></section>
+
+<section id="answer" data-stop="Answer"><i class="fr" style="--f:#ff9c5a"></i><div class="band"><div class="in">
+ <h2>Feasible to pilot. Not proven yet.</h2>
+ <div class="qa"><div><b>Will riders use it?</b><h3>Likely</h3><p>70% said yes, but most of them were students.</p></div><div><b>Will bus companies pay?</b><h3>Unknown</h3><p>None has seen our price. This is the biggest risk, and the pilot is built to test it.</p></div><div><b>Can it make a profit?</b><h3>From 2031</h3><p>If we reach our targets. With only 60% of the buses, the return falls to 6.3%.</p></div></div>
+ <div class="lim"><h3>What we still do not know</h3><ul><li><b>How other riders feel</b>87% of our 111 commuters were students.</li><li><b>What bus owners think</b>We spoke to 10 bus people, and only 3 were owners or managers.</li><li><b>How much fare money goes missing</b>The one published estimate for BRTC is from 2004. The pilot must measure it.</li><li><b>What CNG owners will pay</b>We have not asked any owner about our price.</li><li><b>What our partners will say</b>We have not interviewed BRTC, DTCA, Bangladesh Bank or Shohoz, which already sells tickets for BRTC.</li></ul></div>
+ </div></div>
+</section>
+
+<section id="again" class="street"><div><svg class="sc" role="img" aria-label="The same bus stop on the same rainy night. Rafi scans his phone, boards the bus, the rain stops and the bus opens its peacock tail of 111 feathers."></svg><i class="rain"></i><div class="hud"><b></b><p class="fig"></p><p></p></div></div></section>
+
+</main>
+<footer class="band"><div class="in"><div class="stack"><h3>EkPass</h3><p>Reshad Sultan Hriddo<br>Raisul Islam Rehan<br>Dolon Nag</p><p>BBA in Business Analytics<br>American International University-Bangladesh</p></div>
+<div><h3>Where the numbers come from</h3><ul><li>Commuter survey (111 people) and operator survey (55 people), our own, November 2026</li><li>Prices, targets and forecasts: EkPass feasibility report and business plan model, December 2026</li><li>Chalo’s cities, buses, income and loss: <a href="https://inc42.com/buzz/exclusive-chalo-funding-mobility-startup-raises-inr-53-cr-from-cofounders-others/">Inc42, May 2025</a>. Money raised: TechCrunch, May 2023</li><li>BEST before and after Chalo: UITP case study of BEST, Mumbai</li><li>CNG registrations: The Daily Star, February 2025. CNG daily rent: Dhaka Tribune, August 2026</li><li>BRTC’s missing fares: <a href="https://cdn.sida.se/publications/files/sida31412en-bangladesh-road-transport-corporation-brtc-bus-project-in-dhaka.pdf">Olsson and Thynell, 2006</a></li></ul></div></div></footer>
+<script>{
+// EkPass 10-year plan: a direct copy of the formulas in EkPass_Business_Plan_Model.xlsx (base case).
+const YEARS=[2027,2028,2029,2030,2031,2032,2033,2034,2035,2036];
+const BASE={reach:1,cap:.40,ticket:1,monthly:3000,late:3,infl:.07};
+// Digital use ramps up to the chosen share. 24%, 40% and 50% are the plan's own bad, base and good ramps.
+const LOW=[.1,.12,.16,.2,.24,.24,.24,.24,.24,.24],MID=[.15,.2,.25,.32,.38,.4,.4,.4,.4,.4],TOP=[.15,.22,.3,.38,.45,.5,.5,.5,.5,.5];
+const ramp=c=>c<=.4?MID.map((m,i)=>LOW[i]+(m-LOW[i])*(c-.24)/.16):MID.map((m,i)=>m+(TOP[i]-m)*(c-.4)/.1);
+function plan(o){
+  const p={...BASE,...o},cr=1e7,up=Math.ceil;
+  const brtc=[20,100,180,240,300,300,300,300,300,300].map(n=>Math.round(n*p.reach));
+  const priv=[0,30,180,480,820,1200,1200,1200,1200,1200].map(n=>Math.round(n*p.reach));
+  const dig=ramp(p.cap);
+  const cng=[0,0,0,0,200,800,1500,2200,2700,3000],cdig=[0,0,0,0,.1,.15,.2,.25,.25,.25];
+  const team=[6,6,8,9,11,12,12,12,12,12],tech=[.2,.25,.3,.35,.45,.55,.55,.55,.55,.55];
+  const off=[.1,.12,.15,.2,.25,.3,.3,.3,.3,.3],capp=[0,0,0,0,.1,.05,.05,.05,.05,.05];
+  const r={income:[],cost:[],profit:[],fcf:[],raised:[],cash:[],buses:[]};
+  let kept=0,b0=0,v0=0,c0=0,u0=0,owe0=0,dep0=0,loss=0,cash=0,cum=0,npv=0,pay=null;const fresh=[],repl=[],spend=[];
+  for(let y=0;y<10;y++){
+    const g=1.05**y,px=(1+p.infl)**y,b=brtc[y],v=priv[y],c=cng[y];
+    const avg=(b+b0+v+v0)/2,ca=(c+c0)/2;
+    const bm=b0*12+(b-b0)*3,vm=v0*12+(v-v0)*3,cm=c0*12+(c-c0)*3;
+    const tix=8500*26*dig[y]/25,fares=avg*tix*12*25*g/cr,users=avg*tix*.3/40,nu=Math.max(0,users-u0*.8);
+    const ct=20*26*cdig[y],cf=ca*ct*12*100*g/cr;
+    const tf=(bm+vm)*tix*p.ticket*g/cr;
+    const income=(bm+vm)*p.monthly*g/cr+tf+users*36/cr+cm*(100+ct)*g/cr;
+    const run=(avg*308*12+avg*4400+Math.max(1,up(avg/100-1e-9))*260000+Math.max(1,up(users/15000-1e-9))*208000+nu*75)*px/cr
+      +fares*(.3*.0035+.001)+tf*.2+(team[y]*910000/cr+tech[y]+off[y])*px
+      +((c-c0)*300+ca*ct*12*.25*.4)*px/cr+cf*(.3*.0035+.001+.0025)+cm*ct*g/cr*.2+up(ca/750-1e-9)*260000*px/cr+capp[y]*px;
+    fresh[y]=b-b0+v-v0;repl[y]=y<4?0:fresh[y-4]+repl[y-4];
+    spend[y]=(fresh[y]*.75+repl[y])*44000*px/cr;
+    let dep=0;for(let k=Math.max(0,y-3);k<=y;k++)dep+=spend[k]/4;
+    const pbt=income-run-dep,tax=Math.max(Math.max(0,pbt-loss)*.275,income*.01),np=pbt-tax;
+    loss=Math.max(0,loss-pbt);
+    const fee=(p.monthly+tix*p.ticket)*g/cr,owe=bm*fee*p.late/12,sd=b*fee*12*.1;
+    const fcf=np+dep-(owe+sd-owe0-dep0)-spend[y];
+    const raise=Math.max(0,.4-(cash+fcf)),div=y>=5?Math.max(0,Math.min(np*.4,kept+np,cash+fcf-.4)):0;kept+=np-div;
+    cash+=fcf+raise-div;
+    const prev=cum;cum+=fcf;if(prev<0&&cum>=0)pay=y-prev/fcf;
+    npv+=fcf/1.15**(y+1);
+    r.income.push(income);r.cost.push(run+dep+tax);r.profit.push(np);r.fcf.push(fcf);r.raised.push(raise);r.cash.push(cash);r.buses.push(b+v);
+    b0=b;v0=v;c0=c;u0=users;owe0=owe;dep0=sd;
+  }
+  let irr=null;
+  if(cum>0){let lo=-.5,hi=3;const f=i=>r.fcf.reduce((s,x,k)=>s+x/(1+i)**k,0);
+    for(let k=0;k<80;k++){const m=(lo+hi)/2;f(m)>0?lo=m:hi=m}irr=lo}
+  const first=r.profit.findIndex((x,i)=>x>0&&r.profit.slice(i).every(z=>z>0));
+  return{...r,funding:r.raised.reduce((a,b)=>a+b),npv,irr,payback:cum<0?null:pay,first:first<0?null:YEARS[first]};
+}
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tk=n=>(n<0?'−':'')+'Tk '+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const num=(n,d=2)=>(n<0?'−':'')+Math.abs(n).toFixed(d);
+
+/* Dhaka skyline in flat painted blocks */
+function blocks(seed,W,base,pal,win){let s=seed*77+13,o='',x=-30;const R=(a,b)=>{s=(s*16807)%2147483647;return a+(s%10000)/10000*(b-a)};
+  while(x<W){const w=R(74,140),h=R(110,300),y=base-h;o+=`<rect x="${x}" y="${y}" width="${w}" height="${h+400}" fill="${pal[Math.floor(R(0,pal.length-.01))]}"/><rect x="${x-3}" y="${y-6}" width="${w+6}" height="8" fill="${pal[0]}"/>`;
+    if(R(0,1)>.45)o+=`<rect x="${x+w*.2}" y="${y-30}" width="28" height="22" rx="3" fill="${pal[1]}"/>`;if(R(0,1)>.6)o+=`<path d="M${x+w*.7} ${y}v-44m-9 9h18m-14 9h10" stroke="${pal[0]}" stroke-width="3" fill="none"/>`;
+    for(let a=x+12;a<x+w-20;a+=24)for(let b=y+16;b<base-8;b+=30)if(R(0,1)>.2)o+=`<rect x="${a}" y="${b}" width="13" height="16" fill="${win}"/>`;x+=w+R(2,10)}return o}
+
+/* colour and timing helpers */
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{a=hx(a);b=hx(b);return'#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const sky=(st,t)=>{let i=0;while(i<st.length-2&&t>st[i+1][0])i++;return mix(st[i][1],st[i+1][1],cl((t-st[i][0])/(st[i+1][0]-st[i][0])))};
+const CITY=['var(--c1)','var(--c2)','var(--c3)'];
+const paintCity=(e,n)=>{n=Math.round(n*24)/24;if(e.cn===n)return;e.cn=n;[['#d9502e','#241f63'],['#e8663a','#2d2873'],['#f27c45','#363184']].forEach((c,i)=>e.style.setProperty('--c'+(i+1),mix(...c,n)));e.style.setProperty('--win',mix('#ffd27a','#ffe48a',n))};
+
+/* Rafi: feet at 0,0 and about 230 units tall, facing right */
+const rafi=()=>`<g stroke="#1d0f1c" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"><g class="lb1"><path d="M-14-98H8L6-10H-12Z" fill="#17246f"/><path d="M-14-11H7Q20-9 21 0H-14Z" fill="#fff4da"/></g><g class="lf1"><path d="M-9-98H15L12-10H-7Z" fill="#1f2f9c"/><path d="M-9-11H13Q26-9 27 0H-9Z" fill="#fff4da"/></g>
+<path d="M-20-168Q-46-166-47-140V-112Q-46-102-34-102H-18Z" fill="#e01e5a"/><path d="M-42-128H-22" fill="none"/><path d="M-22-158Q-20-174 2-174T25-156L26-88H-23Z" fill="#17b3ae"/><path d="M-14-172Q-8-140-13-112" fill="none" stroke="#9c0f3d" stroke-width="7"/>
+<g class="hd"><path d="M-6-184H12V-168Q3-162-6-168Z" fill="#9c6242"/><path d="M-16-206Q-17-230 6-230T27-204Q27-178 7-178T-16-206Z" fill="#b87650"/><path d="M-18-198Q-26-240 6-240Q36-240 30-212Q20-222 4-218Q-6-216-8-200Q-12-206-14-198Z" fill="#231f20"/>
+<g fill="#1d0f1c" stroke="none"><circle cx="9" cy="-203" r="2.800"/><circle cx="21" cy="-203" r="2.800"/></g><g fill="none" stroke-width="2.800"><path class="m ok" d="M10-190H19M6-211H12M19-211H24"/><path class="m sad" d="M10-187Q15-193 20-188M5-209L12-213M19-213L25-209"/><path class="m joy" d="M8-192Q15-184 22-192M6-212Q9-215 12-212M19-212Q22-215 25-212"/></g></g>
+<path d="M-4-160Q-12-134-4-122L26-130" fill="none" stroke-width="20"/><path d="M-4-160Q-12-134-4-122L8-125" fill="none" stroke="#2cc4bd" stroke-width="13.500"/><path d="M9-125.500L26-130" fill="none" stroke="#b87650" stroke-width="12.500"/><rect x="25" y="-151" width="17" height="30" rx="4" fill="#1d0f1c" transform="rotate(10 33 -136)"/><rect class="gl" x="28.500" y="-147" width="10" height="21" rx="1.500" fill="#fff4da" stroke="none" transform="rotate(10 33 -136)"/></g>`;
+all('.pr').forEach(e=>e.innerHTML=e.id==='rfc'?`<g transform="scale(-1 1)">${rafi()}</g>`:rafi());
+const step=(g,a)=>{g.querySelector('.lb1').setAttribute('transform',`rotate(${-a} 0 -96)`);g.querySelector('.lf1').setAttribute('transform',`rotate(${a} 0 -96)`)};
+
+/* 111 feathers: 78 bright, read from left to right like a gauge */
+let TAIL='';{const rows=[[525,30,1],[443,26,.94],[362,22,.88],[287,18,.8],[218,15,.7]],C=[['#0c8a55','#17b3ae'],['#e01e5a','#ff9cbd'],['#1f2f9c','#2cc4bd'],['#ff7a1a','#e01e5a'],['#0c8a55','#ffc914']];
+let f=[];rows.forEach(([d,n,z],k)=>{for(let i=0;i<n;i++)f.push({d,z,k,a:-87+174*(i+(k%2?.5:.5))/n})});
+[...f].sort((p,q)=>p.a-q.a).forEach((e,i)=>e.b=i<78);
+const feat=c=>f.map(e=>`<g class="fe" style="--a:${e.a.toFixed(1)}deg;--c:${C[e.k][0]};--d:${C[e.k][1]}"><g class="${c}"><use href="#${e.b?'fb':'fp'}" transform="translate(0 ${-e.d}) scale(${e.z})"/></g></g>`).join('');TAIL=feat('');
+$('fan').innerHTML='<path d="M-3000 -8H6000V400H-3000Z" fill="#1d0f1c"/><path d="M-3000 -8H6000" stroke="#ffc914" stroke-width="8"/>'+feat('sw')+'<svg x="-215" y="-216" width="430" height="212" viewBox="0 0 620 306"><use href="#bus"/></svg><svg x="-805" y="-140" width="186" height="133" viewBox="0 0 270 190"><use href="#rick"/></svg><svg x="640" y="-124" width="152" height="118" viewBox="0 0 220 170"><use href="#cng"/></svg><g class="pr" data-m="ok" transform="translate(292 -6) scale(-.74 .74)">'+rafi()+'</g>'}
+
+/* engraved rosettes on the notes */
+all('.hand button').forEach((b,k)=>{let o='';for(let j=0;j<3;j++){let p='';for(let i=0;i<=360;i++){const t=i*Math.PI/180,q=(46-j*12)*(1+.26*Math.sin((9+k*2+j*3)*t));p+=(i?'L':'M')+(q*Math.cos(t)).toFixed(1)+' '+(q*Math.sin(t)).toFixed(1)}o+=`<path d="${p}"/><path d="${p}" transform="rotate(${8-j}) scale(.9)"/>`}
+  b.insertAdjacentHTML('beforeend',`<svg viewBox="-60 -60 120 120" fill="none" stroke="#fff" stroke-width=".8" aria-hidden="true">${o}</svg>`)});
+
+/* route bar */
+const stops=all('[data-stop]'),route=$('route');
+stops.forEach(e=>{const a=document.createElement('a');a.href='#'+e.id;a.innerHTML='<span></span>';a.firstChild.textContent=e.dataset.stop;route.append(a)});
+const links=all('#route a'),fan=$('fan');
+let tops=[];
+/* the clock: [element, how far through it, day, hour] */
+const HR=[['start',0,1,6.67],['cash',0,1,7.75],['cash',1,1,7.9],['ppl',0,1,8],['ppl',1,1,8.42],['ways',0,1,8.5],['ways',1,1,8.6],['jam',0,1,16.75],['jam',1,1,17.4],['stuck',0,1,17.5],['stuck',.21,1,21.667],['stuck',.7,1,21.7],['stuck',1,1,21.8],['india',0,1,23],['india',1,1,23.5],['w1',.5,2,7.75],['w2',.5,2,7.834],['w3',.5,2,13],['w4',.4,2,21.667],['w4',.7,2,21.7],['w5',.5,3,7.834],['coins',0,3,9],['coins',1,3,10],['deal',1,3,11],['grow',0,3,12],['grow',1,3,13],['cngs',0,3,13],['cngs',1,3,14],['money',0,3,14],['money',1,3,17],['sim',1,3,17.75],['pilot',.5,3,18.25],['answer',.5,3,19.5],['again',0,3,21.667],['again',.45,3,21.72],['again',.72,3,22],['again',1,3,22.2]];
+all('#wallet .steps li').forEach((e,i)=>e.id='w'+(i+1));
+let hrs=[];
+const measure=()=>{tops=stops.map(e=>e.getBoundingClientRect().top+scrollY);const vh=innerHeight;hrs=HR.map(([id,p,d,h])=>{const q=$(id).getBoundingClientRect(),pin=/stuck|money|again/.test(id);return[q.top+scrollY-(innerWidth<860&&/^w\d/.test(id)?vh*.2:0)+(pin?p*(q.height-vh+52)+vh*.5-52:p*q.height),(d-1)*24+h]});hrs[0][0]=vh*.5};
+const SK=[[0,'#1b1a5e'],[5,'#1b1a5e'],[6.5,'#ff8f7d'],[8,'#ffd27a'],[10,'#2cc4bd'],[15,'#2cc4bd'],[17.5,'#ff9c5a'],[18.8,'#6a2272'],[20,'#1b1a5e'],[24,'#1b1a5e']];
+function clock(p){let i=0;while(i<hrs.length-2&&p>hrs[i+1][0])i++;const a=hrs[i],b=hrs[i+1],h=a[1]+(b[1]-a[1])*cl((p-a[0])/Math.max(1,b[0]-a[0])),t=h%24,m=Math.round(t*12)*5,H=Math.floor(m/60)%24,day=t>5.8&&t<18.4,u=day?(t-5.8)/12.6:((t+24-18.4)%24)/11.4;
+  const tx=h.toFixed(2);if(clock.t===tx)return;clock.t=tx;$('ch').textContent=`${H%12||12}:${String(m%60).padStart(2,'0')} ${H<12?'am':'pm'}`;$('cd').textContent=`Day ${Math.floor(h/24)+1}, `;
+  $('cs').setAttribute('fill',sky(SK,t));const o=$('co');o.setAttribute('cx',-11+22*u);o.setAttribute('cy',7-14*Math.sin(Math.PI*u));o.setAttribute('fill',day?'#ffe27a':'#fff4da');o.setAttribute('r',day?6.5:4.5)}
+
+/* pay the fare */
+const says={pay1000:['ভাংতি নাই','“No change for that. Nothing smaller?”'],pay500:['ভাংতি নাই','“No change. Wait until someone pays with small notes.”'],payph:['ক্যাশ লাগবে','“Cash only.” Your money is right there, and you cannot use it.'],payday:['২৫ টাকা','Paid, by borrowing. Now you owe a friend for a bus ride.']};
+for(const id in says)$(id).onclick=()=>{all('.hand button').forEach(b=>b.setAttribute('aria-pressed',b.id===id));$('rfc').dataset.m=id==='payday'?'joy':'sad';$('bub').innerHTML=`<strong lang="bn">${says[id][0]}</strong>${says[id][1]}`};
+
+/* 111 commuters as stitched flowers. Each code is five survey answers:
+   cash trouble 0-3, exact change 0/1, stuck without cash 0/1 (9 = not asked), over 3 minutes 0/1, would use it 1-5 */
+const F='21114 11113 20015 20115 21915 31115 11015 31001 31115 20114 11004 10104 11105 21015 21105 10103 11003 31115 31115 21003 21905 10104 20915 21005 20103 21015 10103 21104 31103 31015 21114 21003 31113 11102 20115 31114 31113 20115 10115 01101 31115 21105 21115 11115 10005 01113 10005 20101 20015 21004 10003 21005 31104 11115 10002 30015 01005 31905 00101 01115 21114 21104 11115 11015 31105 21114 31105 21003 11105 21005 21104 21005 31114 11104 20105 01005 21115 00002 21105 01005 20003 11112 11104 11003 20102 31015 00102 21002 21103 11015 11101 20015 10001 11005 20104 20113 31105 11112 21105 20101 21105 31115 30115 31115 00102 20015 21115 31115 11005 31115 01005'.split(' ').map(c=>[...c].map(Number));
+const INK=['','#1f2f9c','#7c8fd0','#c39a5b','#ff86ae','#e01e5a'],PET=[3,5,6,8];
+const flower=([h,x,s,t,u])=>{const n=PET[h];let o='<circle class="hb" r="37" fill="#f6e4c1"/>';
+  if(x)o+='<circle class="pt" style="--p:10" r="35" fill="none" stroke="#1f2f9c" stroke-width="3.500" stroke-dasharray="7 5" stroke-linecap="round"/>';
+  if(t)o+='<g class="pt" style="--p:9"><path d="M6 8Q36 6 33 34Q8 34 6 8ZM-6 8Q-36 6-33 34Q-8 34-6 8Z" fill="#0c8a55"/><path d="M10 12L28 29M-10 12L-28 29" stroke="#f6e4c1" stroke-width="2" stroke-dasharray="4 3"/></g>';
+  for(let i=0;i<n;i++)o+=`<g transform="rotate(${360*i/n})"><g class="pt" style="--p:${i}"><ellipse cy="-17" rx="${n>6?6.5:n>4?8.5:11}" ry="13" fill="${INK[u]}"/><path d="M0-9V-25" stroke="#fff4da" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/></g></g>`;
+  return o+(s==9?'<circle r="7" fill="none" stroke="#8a6a3a" stroke-width="2.500" stroke-dasharray="3 3"/>':`<circle r="7.500" fill="${s?'#ffc914':'#f6e4c1'}" stroke="#1d0f1c" stroke-width="2"/>`)};
+const read=([h,x,s,t,u])=>`Cash trouble ${['never','once or twice a month','once or twice a week','almost every day'][h]}. ${x?'Exact change is a headache. ':''}${s==1?'Gets stuck without cash. ':''}${t?'Loses over 3 minutes a trip. ':''}Would use one card or app: ${u} out of 5.`;
+$('quilt').innerHTML='<g fill="none" stroke-linecap="round"><circle r="492" stroke="#e01e5a" stroke-width="5" stroke-dasharray="16 10"/><circle r="480" stroke="#0c8a55" stroke-width="4" stroke-dasharray="9 9"/></g>'+F.map((p,i)=>`<g class="fl" data-i="${i}">${flower(p)}</g>`).join('')+'<g id="ndl" pointer-events="none" opacity="0"><polyline fill="none" stroke="#e01e5a" stroke-width="4" stroke-dasharray="12 7" stroke-linecap="round"/><g><path d="M0 0L16-9 92-60Q104-66 98-54L20 2Z" fill="#d8e2e8" stroke="#1d0f1c" stroke-width="3" stroke-linejoin="round"/><path d="M82-50L92-57" stroke="#1d0f1c" stroke-width="3"/></g></g>';
+$('how').innerHTML=[[[3,0,0,0,5],'More petals: cash is trouble more often'],[[2,0,0,0,1],'Colour: pink would use one card or app, blue would not'],[[2,1,0,0,3],'Blue ring: exact change is a headache'],[[2,0,1,0,3],'Yellow heart: gets stuck without cash'],[[2,0,0,1,3],'Green leaves: loses over 3 minutes a trip']].map(([f,t])=>`<svg viewBox="-39 -39 78 78" aria-hidden="true">${flower(f)}</svg><span>${t}</span>`).join('');
+const fl=all('#quilt .fl'),hits=[()=>1,p=>p[1],p=>p[2]===1,p=>p[3],p=>p[4]>3];
+const caps=['Tap any flower to read that person’s answers','78 of 111, gathered in the middle','69 of 107. The four with a dotted heart were not asked.','49 of 111, gathered in the middle','78 of 111, gathered in the middle'];
+let ord=[],sewing=0;const people=k=>{if(k)sewn();const o=ord=F.map((p,i)=>i).sort((a,b)=>(hits[k](F[b])?1:0)-(hits[k](F[a])?1:0)||F[b][4]-F[a][4]||F[b][0]-F[a][0]);
+  o.forEach((id,n)=>{const q=42.5*Math.sqrt(n+.5),a=n*2.39996;fl[id].style.transform=`translate(${(q*Math.cos(a)).toFixed(1)}px,${(q*Math.sin(a)).toFixed(1)}px)`;fl[id].setAttribute('class','fl'+(hits[k](F[id])?'':' off')+(fl[id].classList.contains('sewn')?' sewn':''))});$('pcap').textContent=caps[k]};
+/* a needle sews the flowers from the middle outwards, once */
+const spot=n=>{const q=42.5*Math.sqrt(n+.5),a=n*2.39996;return[q*Math.cos(a),q*Math.sin(a)]};
+const path=F.map((_,n)=>n).sort((a,b)=>{const g=n=>{const[x,y]=spot(n),k=Math.floor(Math.hypot(x,y)/76);return k*10+(Math.atan2(y,x)+3.1416)};return g(a)-g(b)});
+function sewn(){if(sewing>1)return;sewing=2;$('quilt').classList.remove('raw');$('ndl').setAttribute('opacity',0)}
+function sew(){if(sewing)return;sewing=1;const T=5200,t0=performance.now(),nd=$('ndl');let done=0;nd.setAttribute('opacity',1);setTimeout(sewn,T+900);
+  const go=now=>{if(sewing>1)return;const p=cl((now-t0)/T)*(ord.length-1),i=Math.floor(p),a=spot(path[i]),b=spot(path[Math.min(i+1,ord.length-1)]),u=p-i,x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;
+    for(;done<=i;done++)fl[ord[path[done]]].classList.add('sewn');
+    nd.firstChild.setAttribute('points',[...Array.from({length:4},(_,k)=>spot(path[Math.max(0,i-3+k)])),[x,y]].map(q=>q.map(v=>v.toFixed(1)).join()).join(' '));nd.lastChild.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(14*Math.sin(p*3.14)).toFixed(1)})`);
+    if(p<ord.length-1)requestAnimationFrame(go);else nd.setAttribute('opacity',0)};requestAnimationFrame(go)}
+if(!calm){$('quilt').classList.add('raw');new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();sew()}},{threshold:.45}).observe($('quilt'))}else sewing=2;
+const tellF=e=>{const g=e.target.closest('.fl');if(!g)return;fl.forEach(x=>x.classList.toggle('me',x===g));$('pcap').textContent=read(F[g.dataset.i])};
+$('quilt').addEventListener('click',tellF);$('quilt').addEventListener('pointerover',e=>e.pointerType==='mouse'&&tellF(e));
+
+/* follow Tk 100: 100 fare coins and 1 coin saved on paper */
+{const box=n=>[74+(n%10)*43,356+Math.floor(n/10)*36],dr=n=>[592+(n%5)*37,628+Math.floor(n/5)*34],mid=n=>[606+(n%4)*42,352+Math.floor(n/4)*42];
+$('pot').innerHTML='<svg x="150" y="6" width="500" height="247" viewBox="0 0 620 306"><use href="#bus"/></svg><path d="M36 322H500V726H36Z" fill="#8a4a1c" stroke="#1d0f1c" stroke-width="6"/><path d="M36 322H500V340H36Z" fill="#c9742f" stroke="#1d0f1c" stroke-width="4"/><path d="M556 604H776V736H556Z" fill="#1d0f1c"/><path d="M548 604H784" stroke="#8b7d78" stroke-width="12"/>'
+ +Array.from({length:101},(_,i)=>`<g class="cn" style="--i:${i%30}"><circle r="17" fill="#ffc914" stroke="#1d0f1c" stroke-width="3"/><circle r="10" fill="none" stroke="#1d0f1c" stroke-opacity=".45" stroke-width="2"/></g>`).join('')+'<text x="42" y="305" id="k0"></text><text x="666" y="590" text-anchor="middle" id="k1">Lost cash</text><text x="666" y="318" text-anchor="middle" id="k2"></text><text x="666" y="470" text-anchor="middle" id="k3">Crew bonus: 1</text>'}
+const cns=all('#pot .cn'),coin=k=>{const box=n=>[76+(n%10)*43,362+Math.floor(n/10)*37],dr=n=>[592+(n%5)*37,632+Math.floor(n/5)*35],mid=n=>[604+(n%4)*42,350+Math.floor(n/4)*42];
+  cns.forEach((e,i)=>{let p,c='#ffc914',o=1;
+    if(i<85)p=box(i);
+    else if(i<94){p=k?dr(i-85):box(i);c=k?'#c9a24a':c}                      // 9 coins stay lost
+    else{const j=i-94;                                                       // 6 caught + 1 saved
+      if(k==0){p=i<100?box(i):[666,350];o=i<100?1:0}else if(k==1){p=i<100?dr(i-85):[666,350];o=i<100?1:0;c='#c9a24a'}
+      else if(k==2){p=mid(j);c='#ff86ae'}
+      else if(j<3){p=[624+j*42,360];c='#ff86ae'}else if(j<4){p=[666,506];c='#2cc4bd'}
+      else{p=k==3?[624+(j-4)*42,410]:box(85+j-4);c='#fff4da'}}
+    e.style.transform=`translate(${p[0]}px,${p[1]}px)`;e.style.opacity=o;e.firstChild.style.fill=c});
+  $('k0').textContent=['Tk 100 of fares','Reaches the company: 85','Reaches the company: 85','Reaches the company: 85','The company now keeps 88'][k];
+  $('k1').textContent=['','Lost cash: 15','Still lost: 9','Still lost: 9','Still lost: 9'][k];
+  $('k2').textContent=['','','Caught 6, saved 1','EkPass 3, company 3','EkPass: 3'][k];
+  $('k3').setAttribute('class',k>2?'':'hide')};
+
+/* 55 operators in a traffic jam. Each code: small-change trouble 0-3, takes digital fares today 0-2, would take them if free 1-5 */
+const JM=[['City bus','bus',620,306,5,150,1],['CNG','cng',220,170,8,94,0],['Cycle rickshaw','rick',270,190,6,122,0],['Battery rickshaw','batt',270,190,8,97,0],['Water taxi','boat',320,150,5,146,0]];
+const OP='305 305 205 304 304 304 104 303 303 302|305 305 305 305 315 315 315 215 215 115 304 204 214 214 002|305 304 203 213 302 302 302 002 301 301 201 211|305 305 325 304 204 214 213 312|305 115 314 204 204 204 104 114 312 111'.split('|').map(g=>g.split(' ').map(c=>[...c].map(Number)));
+{let y=4,o='',w='',k=0;JM.forEach(([n,id,a,b,per,vw],m)=>{const vh=vw*b/a,row=[0,vh+10,vh+10,vh+8,vh+10,vh+16][m+1],rows=Math.ceil(OP[m].length/per),y0=y;
+  for(let q=0;q<rows;q++){const c=OP[m].slice(q*per,q*per+per),gap=800/per,off=c.length<per?gap/2:0;
+    if(m<4)w+=`<path d="M0 ${y+row}H800" stroke="#fff4da" stroke-opacity=".55" stroke-width="3" stroke-dasharray="26 22"/>`;else w+=`<path class="wv" d="M-60 ${y+vh-8}q15-7 30 0t30 0${' 30 0'.repeat(30)}" fill="none" stroke="#fff4da" stroke-width="4"/>`;
+    c.forEach((p,i)=>{const x=off+gap*i+(gap-vw)/2-4;o+=`<g class="vh" data-m="${m}" data-n="${q*per+i}" style="--i:${k++}" transform="translate(${x.toFixed(1)} ${(y+5).toFixed(1)})"><rect class="ub" x="-4" y="-3" width="${vw+8}" height="${vh+6}" rx="10" fill="#ffc914"/><path class="bm" d="M${vw*.94} ${vh*.62}L${vw+48} ${vh*.4}V${vh*1.04}Z" fill="#ffe48a"/><g class="by"><svg width="${vw}" height="${vh}" viewBox="0 0 ${a} ${b}"><use href="#${id}"/></svg></g><path class="hn" d="M${vw*.9} ${vh*.2}l9-9M${vw*.95} ${vh*.33}h12M${vw*.8} ${vh*.12}l2-12" stroke="#fff4da" stroke-width="5" stroke-linecap="round"/><rect width="${vw}" height="${vh}" fill="transparent"/></g>`});y+=row}
+  if(m===4)w=`<path d="M0 ${y0-2}H800V800H0Z" fill="#17868f"/><path d="M0 ${y0-3}H800" stroke="#fff4da" stroke-width="6"/>`+w});
+$('jm').setAttribute('viewBox',`0 0 800 ${Math.ceil(y+4)}`);$('jm').innerHTML=`<clipPath id="jc"><rect width="800" height="${Math.ceil(y+4)}" rx="16"/></clipPath><g clip-path="url(#jc)"><rect width="800" height="900" fill="#3b2a4a"/>${w}${o}</g>`}
+const vhs=all('#jm .vh'),opp=e=>OP[+e.dataset.m][+e.dataset.n],JC=['Tap any vehicle to read that person’s answers','47 of 55 have small-change trouble every day','37 of 55 would take digital fares if it is free','2 of 12 cycle-rickshaw pullers said yes','In the money plan: buses from 2027, CNGs from 2031'];
+const jam=k=>{vhs.forEach(e=>{const p=opp(e),m=+e.dataset.m,on=[1,p[0]>1,p[2]>3,m===2,m<2][k];e.setAttribute('class','vh'+(on?'':' off')+(k===1&&on?' hk':'')+((k===2||k===3)&&on&&p[2]>3?' lit':''))});$('jcap').textContent=JC[k]};
+const tellJ=e=>{const g=e.target.closest('.vh');if(!g)return;const p=opp(g);vhs.forEach(x=>x.classList.toggle('me',x===g));$('jcap').textContent=`${JM[+g.dataset.m][0]}. Small-change trouble: ${['never','rarely','once or twice a day','almost every trip'][p[0]]}. Takes digital fares today: ${['never','sometimes','often'][p[1]]}. Would take them if free: ${p[2]} out of 5.`};
+$('jm').addEventListener('click',tellJ);$('jm').addEventListener('pointerover',e=>e.pointerType==='mouse'&&tellJ(e));
+
+/* CNG: sticker, owner's fee, rent, fleet */
+{const T=(x,y,t,a='middle',z='')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="#1d0f1c" ${z}>${t}</text>`,big='style="font:400 64px var(--big)"';
+const seg=(x,w,f,a,b,c)=>`<rect x="${x}" y="500" width="${w}" height="84" fill="${f}" stroke="#1d0f1c" stroke-width="5"/>${T(x+w/2,556,a,'middle','style="font:400 38px var(--big)"')}${T(x+w/2,622,b)}${T(x+w/2,652,c)}`;
+$('cg').innerHTML=`<g class="bg"><svg x="60" y="130" width="560" height="433" viewBox="0 0 220 170"><use href="#cng"/></svg></g><g class="pn"><g class="pr" data-m="joy" transform="translate(690 556) scale(-1.25 1.25)">${rafi()}</g><path d="M178 300V190" stroke="#1d0f1c" stroke-width="4" stroke-dasharray="8 7"/><rect x="66" y="66" width="250" height="118" rx="14" fill="#fff4da" stroke="#1d0f1c" stroke-width="5"/>${T(191,116,'QR sticker')}${T(191,152,'No reader needed','middle','style="font-weight:500"')}</g>
+<g class="pn"><rect x="250" y="330" width="300" height="112" rx="12" fill="#1d0f1c"/><text x="400" y="410" text-anchor="middle" fill="#ffc914" ${big}>Tk 230</text>${seg(50,313,'#ffc914','103','For the app,','office and profit')}${seg(363,180,'#17b3ae','59','Moving money,','free cash-out')}${seg(543,207,'#fff4da','68','Partner, field','officer, SMS')}${T(400,706,'Where one month’s fee goes')}</g>
+<g class="pn"><rect x="50" y="430" width="700" height="100" fill="#fff4da" stroke="#1d0f1c" stroke-width="5"/><rect x="50" y="430" width="${700*500/1200}" height="100" fill="#ffc914" stroke="#1d0f1c" stroke-width="5"/>${T(196,494,'Tk 500','middle','style="font:400 44px var(--big)"')}${T(546,494,'Tk 700','middle','style="font:400 44px var(--big)"')}${T(196,572,'Paid by scans')}${T(546,572,'Still paid in cash')}${T(400,396,'One day’s rent, about Tk 1,200')}</g>
+<g class="pn">${Array.from({length:30},(_,i)=>`<g class="cz" style="--i:${i}"><svg x="${46+i%6*120}" y="${70+Math.floor(i/6)*112}" width="108" height="84" viewBox="0 0 220 170"><use href="#cng"/></svg></g>`).join('')}${T(400,680,'One shape is 100 CNGs')}</g>`}
+const cngS=k=>{const p=all('#cg .pn'),b=$('cg').querySelector('.bg');p.forEach((e,i)=>e.classList.toggle('on',i===Math.min(k,3)));b.style.transform=k?'translate(213px,-34px) scale(.55)':'none';b.style.opacity=k>2?0:1;all('#cg .cz').forEach((e,i)=>e.classList.toggle('off',i>=(k>3?30:2)))};
+
+/* wallet */
+let W={bal:0,n:0,sum:0,log:[]},beep;
+const wdraw=(t,m,c='')=>{const o=W.bal<0;$('bal').className='bal'+(o?' owe':'');$('bl').textContent=o?'You owe':'Balance';$('bv').textContent='Tk '+Math.abs(W.bal);$('rt').textContent=t;$('rm').textContent=m;$('rn').textContent=W.n;$('rv').textContent='Tk '+W.sum;
+  $('hist').innerHTML=W.log.slice(-2).reverse().map(l=>`<li><span>${l[0]}</span><span>${l[1]}</span></li>`).join('');
+  $('rd').className='rd '+c;clearTimeout(beep);beep=setTimeout(()=>$('rd').className='rd',1500)};
+const pay=()=>{if(W.bal<25)return wdraw('Not enough',W.bal<0?'Top up to settle the last ride':'Top up, or take an emergency ride','no');W.bal-=25;W.n++;W.sum+=25;W.log.push(['Bus fare','−25']);wdraw('Paid Tk 25','Ride recorded','beep')};
+const add=()=>{if(W.bal>=500)return wdraw('Enough for now','This demo stops at Tk 500','no');const o=W.bal<0;W.bal+=100;W.log.push([o?'Top-up, Tk 27 settled':'Top-up','+100']);wdraw('Topped up','Tk 100 added','beep')};
+const emer=()=>{if(W.bal<0)return wdraw('One at a time','Top up before the next one','no');if(W.bal>=25)return wdraw('Not needed','You have enough for this fare','no');W.bal-=27;W.n++;W.sum+=25;W.log.push(['Emergency ride','−27']);wdraw('Ride now','Fare and Tk 2 owed','beep')};
+$('scan').onclick=pay;$('topup').onclick=add;$('emer').onclick=emer;
+const scene=k=>{$('wallet').dataset.s=k;
+  W={bal:[100,75,75,-27,73][k],n:[0,1,1,5,5][k],sum:[0,25,25,125,125][k],log:[[['Cash to conductor','+100']],[['Cash to conductor','+100'],['Bus fare','−25']],[['Cash to conductor','+100'],['Bus fare','−25']],[['Bus fare','−25'],['Emergency ride','−27']],[['Emergency ride','−27'],['Top-up, Tk 27 settled','+100']]][k]};
+  const m=[['Topped up','Tk 100 added'],['Paid Tk 25','Ride recorded'],['Report sent','Every fare, bus by bus'],['Ride now','Fare and Tk 2 owed'],['Settled','Tk 73 left']][k];wdraw(...m,'beep')};
+
+/* one bus */
+function deal(){const r=+$('dRec').value/100,d=+$('dDig').value/100,F=221000,rec=r*F*d,fee=3000+F/25*d,crew=2210,g=rec+2500-fee-crew;
+  $('oRec').textContent=$('dRec').value+'%';$('oDig').textContent=$('dDig').value+'%';$('gain').textContent=tk(Math.abs(g));$('gl1').textContent=g>=0?'BRTC keeps this much more, per bus each month':'BRTC loses this much, per bus each month';
+  const rows=[['Fares recovered',rec],['Paper and cash saved',2500],['EkPass fee',-fee],['Crew bonus',-crew]],mx=Math.max(15000,rec);
+  $('wf').innerHTML=rows.map(([n,v])=>`<div class="${v<0?'m':''}"><span>${n}</span><span><i style="width:${Math.abs(v)/mx*100}%"></i></span><span>${v<0?'−':'+'}${Math.abs(Math.round(v)).toLocaleString('en-IN')}</span></div>`).join('');
+  $('be').textContent=`At this level of digital use, BRTC breaks even once ${((fee+crew-2500)/(F*d)*100).toFixed(1)}% of digital fares are recovered.`}
+$('dRec').oninput=$('dDig').oninput=deal;deal();
+
+/* fleet: one ring of buses for each year */
+const BR=[2,8,8,6,6,0],PV=[0,3,15,30,34,38];
+$('rings').innerHTML=BR.map((b,y)=>{const n=b+PV[y],R=98+y*55;let o=`<circle r="${R}" fill="none" stroke="#fff4da" stroke-opacity=".22" stroke-width="2" stroke-dasharray="3 8"/><text x="0" y="${-R+6}" text-anchor="middle" fill="#fff4da">${2027+y}</text>`;
+  const gap=2700/R,sp=(360-2*gap)/n;for(let i=0;i<n;i++){const a=gap+sp*(i+.5),pv=i%n>=b;o+=`<g transform="rotate(${a}) translate(0 ${-R})"><g class="bs off" data-y="${y}" style="--i:${i}"><rect x="-18" y="-10" width="36" height="20" rx="5" fill="${pv?'#ffc914':'#ff5c93'}" stroke="#1d0f1c" stroke-width="2.500"/><path d="M11-7v14M-13-5H6M-13 5H6" stroke="#1d0f1c" stroke-width="2.500"/></g></g>`}return o}).join('')+'<svg x="-66" y="-34" width="132" height="66" viewBox="0 0 620 306"><use href="#bus"/></svg>';
+const bs=all('#rings .bs'),depot=k=>{bs.forEach(e=>e.setAttribute('class','bs'+(+e.dataset.y<=k?'':' off')))};
+
+/* the flooded road: height is all cash in and out so far, and the water stands at zero */
+const base=plan({}),sum=r=>r.fcf.reduce((a,x)=>[...a,a[a.length-1]+x],[0]);
+function curve(c){const d=c.slice(1).map((v,i)=>v-c[i]),m=c.map((_,i)=>i==0?d[0]*.6:i==c.length-1?d[i-1]:d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]));
+  return t=>{const i=Math.max(0,Math.min(c.length-2,Math.floor(t))),u=t-i,a=u*u,b=a*u;return(2*b-3*a+1)*c[i]+(b-2*a+u)*m[i]+(3*a-2*b)*c[i+1]+(b-a)*m[i+1]}}
+const cumB=sum(base),val=curve(cumB);
+const pts=(f,X,Y)=>Array.from({length:201},(_,i)=>[X(i/20),Y(f(i/20))]);
+const str=p=>p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+const TALK=['20 pilot buses. We raise Tk 1.36 crore and drive into the water.','130 buses. We raise Tk 1.34 crore more.','360 buses. We raise Tk 1.65 crore, mostly for ticket readers and salaries.','The deepest point. We raise the last Tk 1.03 crore, which makes Tk 5.38 crore in all.','The first profit, Tk 1.53 crore. The road turns upward.','1,500 buses, and a profit of Tk 3.13 crore.','Out of the water. All the money is earned back.','The profit is Tk 4.77 crore a year.','The profit is Tk 4.83 crore a year.','Income is Tk 19.58 crore and profit Tk 4.88 crore. Over ten years, that is a 29% return a year.'];
+let M={};const MR=document.querySelector('#money .rain');
+function build(){const v=$('flood'),W=v.clientWidth,H=v.clientHeight;if(!W)return;const sx=Math.max(W*.42,300),S=H*.058,Z=H*.52,X=t=>t*sx,Y=c=>Z-c*S,p=pts(val,X,Y),far=X(10)+W*1.5,land=[[-W*2,Z],...p,[far,Y(cumB[10])-60]];
+  const wet=p.filter((q,i)=>q[1]>=Z-.5&&i<160),x1=wet[wet.length-1][0],bw=Math.min(290,Math.max(150,W*.24));M={W,H,sx,S,Z,X,Y,bw};
+  const pool=`M0 ${Z}H${x1}`+[...wet].reverse().map(q=>`L${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('')+'Z';
+  const signs=cumB.slice(1).map((c,i)=>{const x=X(i+1),y=Y(c),t=Math.min(y,Z)-(c<0?86:bw*.5+86);return`<path d="M${x} ${t}V${y}" stroke="#1d0f1c" stroke-width="8"/><rect x="${x-62}" y="${t-36}" width="124" height="66" rx="9" fill="${c<0?'#e01e5a':'#0c8a55'}" stroke="#1d0f1c" stroke-width="4"/><text x="${x}" y="${t-13}" text-anchor="middle" fill="#fff4da" font-size="16">end of ${2027+i}</text><text x="${x}" y="${t+16}" text-anchor="middle" fill="#fff4da" style="font:400 24px var(--big)">${num(c)}</text>`}).join('');
+  const lily=Array.from({length:9},(_,i)=>x1*(i+.35)/9).map((x,i)=>`<g class="lb" style="animation-delay:${-i*.7}s;transform-origin:${x+32}px ${Z}px"><use href="#lotus" x="${x}" y="${Z-32}" width="64" height="38"/><ellipse cx="${x+32}" cy="${Z+4}" rx="46" ry="6" fill="#0c8a55" stroke="#1d0f1c" stroke-width="2.500"/></g>`).join('');
+  const fish=[[1.75,-.7],[2.35,-1.5],[2.8,-.8],[3.3,-2.5],[3.75,-1],[4.25,-2.8],[4.75,-1.3],[5.25,-2]].map(([t,c],i)=>`<g class="fi" data-f="${i}"><g transform="translate(${X(t)} ${Y(c)})"><use href="#fish" class="fs" style="animation-delay:${-i*.23}s" width="84" height="38"/></g></g>`).join('');
+  v.innerHTML=`<clipPath id="wc"><rect x="0" y="${Z-14}" width="${x1}" height="30"/></clipPath><circle id="sun" cx="${W*.74}" cy="${H*.2}" r="${Math.min(W,H)*.1}" fill="#ffe27a" stroke="#1d0f1c" stroke-width="4"/><g id="farc"><g transform="translate(0 ${Z-H*.02}) scale(${H/900})">${blocks(9,far*.4*900/H+1500,0,CITY,'var(--win)')}</g></g><g id="wld"><path d="${pool}" fill="#17b3ae"/>${signs}<path d="${str(land)}V${H*4}H${-W*2}Z" fill="#3a1430"/><path d="${str(land)}" fill="none" stroke="#1d0f1c" stroke-width="22" stroke-linejoin="round" transform="translate(0 9)"/><path d="${str(land)}" fill="none" stroke="#ffc914" stroke-width="4" stroke-dasharray="26 20" transform="translate(0 9)"/>
+   ${fish}<g id="rider"><svg x="${-bw/2}" y="${-bw*.477}" width="${bw}" height="${bw*306/620}" viewBox="0 0 620 306"><use href="#bus"/></svg><g id="bbl" fill="#dff7f4" stroke="#1d0f1c" stroke-width="1.500">${[0,1,2,3,4,5].map(i=>`<circle class="bb" style="--i:${i}" cx="${bw*(.05+i*.06)}" cy="${-bw*.42}" r="${4+i%3*3}"/>`).join('')}</g></g><path d="${pool}" fill="#0f8f9a" fill-opacity=".5"/><g id="spl" opacity="0" fill="#e8fbf8" stroke="#0f7f7c" stroke-width="2">${Array.from({length:12},(_,i)=>`<ellipse class="dp" style="--i:${i};--x:${(i%2?1:-1)*(24+i*9)}px;--y:${-40-(i*37%60)}px" rx="${4+i%3*2}" ry="${6+i%3*3}"/>`).join('')}</g><g clip-path="url(#wc)"><path class="wv" d="M0 ${Z}q15-9 30 0t30 0${' 30 0'.repeat(Math.floor(x1/30)+2)}" fill="none" stroke="#fff4da" stroke-width="5"/></g>${lily}</g>`;
+  ride()}
+function ride(){if(!M.W)return;const b=$('money').getBoundingClientRect();if(M.on&&(b.top>innerHeight||b.bottom<0))return;M.on=1;const k=Math.max(0,Math.min(1,(52-b.top)/(b.height-M.H))),t=k*10,c=val(t),x=M.X(t),y=M.Y(c),e=.06,an=Math.atan2(M.Y(val(Math.min(10,t+e)))-M.Y(val(Math.max(0,t-e))),M.sx*(Math.min(10,t+e)-Math.max(0,t-e)))*180/Math.PI*(1-.5*Math.max(0,(t-9.7)/.3));
+  $('rider').setAttribute('transform',`translate(${x} ${y}) rotate(${an})`);const cy=Math.max(0,c*M.S)*.93,cx=x-M.W*(M.W<860?.5:.6);
+  $('wld').setAttribute('transform',`translate(${-cx} ${cy})`);$('farc').setAttribute('transform',`translate(${-cx*.3-M.W*.2} ${cy*.35})`);
+  const w=cl(-c/3.2),f0=$('flood');$('rider').firstElementChild.style.setProperty('--wh',x/(M.bw*.0565)*57.3+'deg');paintCity(f0,w*.85);$('money').style.background=sky([[0,'#ff9c5a'],[1,'#e2766f'],[2,'#6a5a9e'],[3.4,'#34377d'],[5,'#3c4590'],[6.3,'#f0906f'],[7.2,'#ffb35a'],[10,'#ffcb66']],t);
+  $('sun').setAttribute('transform',`translate(0 ${w*M.H*.34})`);$('sun').setAttribute('opacity',1-w*.9);MR.style.opacity=w;
+  $('bbl').setAttribute('opacity',cl((-c*M.S-M.bw*.4)/30));$('spl').setAttribute('transform',`translate(${x+M.bw*.46} ${M.Z+2})`);const wet=t<.9?sm(.02,.15,t)*(1-sm(.6,.9,t)):sm(5.9,6.1,t)*(1-sm(6.4,6.6,t));
+  if(t!==M.t){if(!calm)$('spl').style.opacity=wet;clearTimeout(M.z);M.z=setTimeout(()=>$('spl').style.opacity=0,350)}M.t=t;
+  all('.fi').forEach(f=>f.setAttribute('transform',`translate(${-(t-3)*30-f.dataset.f*4} 0)`));
+  const i=Math.min(9,Math.floor(t+1e-6)),near=t>=9.98?10:t;$('hy').textContent=t<.03?'Start of 2027':t>=9.98?'End of 2036':'During '+(2027+i);
+  $('hv').textContent=(near<.03?'Tk 0':(c<0?'−':'+')+'Tk '+Math.abs(c).toFixed(2))+' crore';$('hud').className='hud'+(c>0.005?' dry':'');
+  $('ht').textContent=t<.03?'This road is our cash plan. Where it dips below zero, it is under water. Scroll to drive.':TALK[i]}
+
+const S=[['reach','Bus target reached',40,100,5,100,v=>v+'%',v=>v/100],['cap','Fares paid digitally by 2032',24,50,1,40,v=>v+'%',v=>v/100],['ticket','Fee per digital ticket',.5,2,.1,1,v=>'Tk '+(+v).toFixed(2),v=>+v],['monthly','Monthly fee per bus',0,5000,250,3000,v=>tk(+v),v=>+v],['late','How late BRTC pays',0,9,1,3,v=>v+(v==1?' month':' months'),v=>+v],['infl','Yearly rise in costs',5,12,1,7,v=>v+'%',v=>v/100]];
+$('sl').innerHTML=S.map(([k,n,a,b,s,v])=>`<label for="s-${k}">${n} <output id="v-${k}"></output></label><input type="range" id="s-${k}" min="${a}" max="${b}" step="${s}" value="${v}">`).join('');
+const PR=[['Our plan',{}],['Only 60% of the buses join',{reach:60}],['Digital use stops at 24%',{cap:24}],['BRTC pays 9 months late',{late:9}],['Costs rise 10% a year',{infl:10}],['No monthly fee',{monthly:0}]];
+$('pre').innerHTML=PR.map((p,i)=>`<button id="p${i}" aria-pressed="false">${p[0]}</button>`).join('');
+PR.forEach((p,i)=>$('p'+i).onclick=()=>{S.forEach(s=>$('s-'+s[0]).value=p[1][s[0]]??s[5]);sim()});
+let cur=base;
+function sim(){const o={};S.forEach(s=>{const v=$('s-'+s[0]).value;o[s[0]]=s[7](v);$('v-'+s[0]).textContent=s[6](v)});
+  PR.forEach((p,i)=>$('p'+i).setAttribute('aria-pressed',S.every(s=>+$('s-'+s[0]).value===(p[1][s[0]]??s[5]))));
+  cur=plan(o);const r=cur.irr,ok=r!=null&&r>=.15;
+  $('verdict').className=ok?'':'bad';
+  $('verdict').textContent=ok?`Dry land by ${2027+Math.floor(cur.payback)}. The return clears the 15% a year we want.`:r==null?'Still under water in 2036. The money is not earned back.':`Out of the water in ${2027+Math.floor(cur.payback)}, but not worth the risk. The return is below the 15% a year we want.`;
+  const P=(a,b)=>`<div><dt>${a}</dt><dd${b==='Not by 2036'?' style="font-size:21px;line-height:1.7"':''}>${b}</dd></div>`;
+  $('out').innerHTML=P('Return a year',r==null?'None':num(r*100,1)+'%')+P('Money needed',num(cur.funding)+'<small>Tk crore</small>')+P('Profit from',cur.first??'Not by 2036')+P('Earned back',cur.payback==null?'Not by 2036':2027+Math.floor(cur.payback));
+  $('tb').innerHTML='<tr><th>Tk crore</th>'+YEARS.map(y=>`<th>${y}</th>`).join('')+'</tr>'+[['Buses','buses',0],['Income','income',2],['Cost and tax','cost',2],['Profit or loss','profit',2],['Money raised','raised',2],['Cash at year end','cash',2]].map(([n,k,d])=>`<tr><th>${n}</th>${cur[k].map(x=>`<td>${d?num(x):x.toLocaleString('en-IN')}</td>`).join('')}</tr>`).join('');draw2()}
+function draw2(){const v=$('c2'),w=v.clientWidth,h=v.clientHeight;if(!w)return;const c=sum(cur),f=curve(c),hi=Math.max(2,...c,...cumB)*1.16,lo=Math.min(-3,...c,...cumB)*1.2,R=w<500?18:34,X=t=>8+t*(w-16-R)/10,Y=n=>12+(hi-n)*(h-44)/(hi-lo),z=Y(0),p=pts(f,X,Y),b=pts(val,X,Y),low=c.indexOf(Math.min(...c)),end=c[10],bw=w<500?62:92;
+  const dry=p.findIndex((q,i)=>i>10&&q[1]<z),wet=dry<0?p:p.slice(0,dry),x1=wet[wet.length-1][0],pool=`M${X(0)} ${z}H${x1}`+[...wet].reverse().map(q=>`L${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join('')+'Z';
+  const at=p[200],q=p[190],an=Math.atan2(at[1]-q[1],at[0]-q[0])*180/Math.PI,bx=p[188];
+  v.innerHTML=`<path d="${pool}" fill="#17b3ae"/><path d="${str(p)}V${h-26}H${X(0)}Z" fill="#2a0b33"/><path d="${str(b)}" fill="none" stroke="#fff4da" stroke-width="2.500" stroke-dasharray="6 6" stroke-opacity=".75"/><path d="${str(p)}" fill="none" stroke="#1d0f1c" stroke-width="10" stroke-linejoin="round"/><path d="${str(p)}" fill="none" stroke="#ffc914" stroke-width="3"/>
+  <g transform="translate(${bx[0]} ${bx[1]-3}) rotate(${an})"><svg x="${-bw/2}" y="${-bw*.477}" width="${bw}" height="${bw*306/620}" viewBox="0 0 620 306"><use href="#bus"/></svg></g><path d="${pool}" fill="#0f8f9a" fill-opacity=".5"/><path d="M${X(0)} ${z}H${w}" stroke="#fff4da" stroke-opacity=".6" stroke-width="2"/>
+  <g fill="#fff4da"><text x="${X(low)}" y="${Math.min(h-32,Y(c[low])+24)}" text-anchor="middle">${num(c[low],1)}</text>${YEARS.map((y,i)=>`<text x="${X(i+.5)}" y="${h-6}" text-anchor="middle" fill-opacity=".85">${w<640?'’'+y%100:y}</text>`).join('')}</g>`;
+  v.hit=x=>Math.max(0,Math.min(9,Math.floor((x-8)/(w-16-R)*10)));v.c=c;$('stip').textContent=`Ends 2036 at ${num(end,1)}. The dashed line is our plan.`}
+$('c2').onpointermove=e=>{const v=$('c2'),i=v.hit(e.clientX-v.getBoundingClientRect().left);$('stip').textContent=`End of ${YEARS[i]}: ${num(v.c[i+1])} here, ${num(cumB[i+1])} in our plan`};
+$('c2').onpointerleave=draw2;
+S.forEach(s=>$('s-'+s[0]).oninput=sim);sim();
+const ro=new ResizeObserver(()=>{draw2();build()});ro.observe($('c2'));ro.observe($('flood'));
+
+/* the bus stop at night, twice: once with cash, once with EkPass */
+const SAY={stuck:[[0,'After class, more cash','Out of the jam, Rafi takes two more buses to teach a school student. He waits for change on both.'],[.22,'Rain, and the last bus','There is Tk 2,000 in his phone, and not one note in his pocket.'],[.47,'“Cash only”','This bus has no way to take money from a phone.'],[.71,'He walks home','Of the 107 commuters we asked, 69 get stuck like this at least a few times a year.']],
+again:[[0,'Same stop, same rain','Rafi has no cash again, and his wallet is empty too.'],[.22,'This time he scans','An emergency ride covers the Tk 25 fare. He pays it back at his next top-up, with Tk 2 more.'],[.46,'He rides home','The bus company has a record of the fare, and nobody had to look for change.'],[.72,'This night has not happened yet','A pilot on 20 buses is how we find out if it can.']]};
+function street(id){const sec=$(id),v=sec.querySelector('.sc'),rain=sec.querySelector('.rain'),box=sec.querySelector('.hud').children,ek=id==='again';let m=null,beat=-1;const q=s=>v.querySelector(s);
+  const make=()=>{const W=v.clientWidth,H=v.clientHeight;if(!W)return;const nar=W<860,bw=nar?Math.max(236,W*.46):Math.min(W*.36,H*.72,520),R=H*.8,P=R+bw*.1,ps=bw*.4/230,rx=W*(nar?.6:.62),bx=rx-bw*.33,cs=H/950;m={W,H,bw,R,P,ps,rx,bx,nar};
+    const dw=nar?170:210,px=rx+bw*.6;
+    v.innerHTML=`<g class="st" fill="#fff4da">${Array.from({length:70},(_,i)=>`<circle cx="${(i*197.3)%W}" cy="${(i*83.7)%(H*.6)}" r="${1+i%3*.7}"/>`).join('')}</g><circle class="mn" cx="${W*.84}" cy="${H*(nar?.42:.17)}" r="${Math.min(W,H)*.065}" fill="#fff4da" stroke="#1d0f1c" stroke-width="4"/>
+    <g class="ct2"><g transform="translate(0 ${R-bw*.06}) scale(${cs})">${blocks(6,(W*1.7)/cs,0,CITY,'var(--win)')}</g></g>
+    <path d="M0 ${R-bw*.06}H${W}V${H}H0Z" fill="#3b2a4a"/><path d="M0 ${R-bw*.02}H${W}" stroke="#ffc914" stroke-width="4" stroke-dasharray="40 34" class="ln"/><path d="M0 ${R+bw*.035}H${W}V${H}H0Z" fill="#2b1a2a"/><path d="M0 ${R+bw*.035}H${W}" stroke="#fff4da" stroke-width="7" stroke-dasharray="46 46"/>
+    <g class="tf">${[['cng',220,170,.33],['rick',270,190,.42],['batt',270,190,.4]].map(([i,a,b,k])=>`<g><svg x="${-bw*k/2}" y="${-bw*k*b/a+bw*.008}" width="${bw*k}" height="${bw*k*b/a}" viewBox="0 0 ${a} ${b}"><use href="#${i}"/></svg></g>`).join('')}</g><g class="bs2">${ek?`<g class="tl" transform="translate(0 0) scale(${bw/430})">${TAIL}</g>`:''}<svg x="${-bw/2}" y="${-bw*.477}" width="${bw}" height="${bw*306/620}" viewBox="0 0 620 306"><use href="#bus"/><g class="cd2" stroke="#1d0f1c" stroke-width="3"><path d="M466 255V212Q468 196 489 196T512 212V255Z" fill="#1f2f9c"/><ellipse cx="489" cy="180" rx="12" ry="14.500" fill="#b87650"/><path d="M476 180Q472 162 490 162T502 178Q498 171 489 171T476 180Z" fill="#231f20"/></g>${ek?'<svg class="in2" x="372" y="152" width="70" height="56" viewBox="-34 -242 78 62"><g class="pr" data-m="joy">'+rafi()+'</g></svg>':''}</svg></g>
+    <g class="fx"><path d="M${px} ${P-4}V${P-bw*.62}Q${px} ${P-bw*.72} ${px-bw*.1} ${P-bw*.72}" fill="none" stroke="#1d0f1c" stroke-width="${bw*.022}"/><path class="lg2" d="M${px-bw*.14} ${P-bw*.7}H${px-bw*.06}L${px+bw*.13} ${P+bw*.03}H${px-bw*.35}Z" fill="#ffe48a"/><path d="M${px-bw*.15} ${P-bw*.7}Q${px-bw*.1} ${P-bw*.78} ${px-bw*.05} ${P-bw*.7}Z" fill="#e01e5a" stroke="#1d0f1c" stroke-width="3"/>
+    <path d="M${rx+bw*.33} ${P-4}V${P-bw*.44}" stroke="#1d0f1c" stroke-width="${bw*.016}"/><rect x="${rx+bw*.24}" y="${P-bw*.52}" width="${bw*.18}" height="${bw*.115}" rx="6" fill="#ffc914" stroke="#1d0f1c" stroke-width="4"/><text x="${rx+bw*.33}" y="${P-bw*.44}" text-anchor="middle" style="font:800 ${bw*.075}px var(--bn)" fill="#1d0f1c">বাস</text></g>
+    <g class="pd" fill="#8fb4e8" fill-opacity=".45"><ellipse cx="${W*.2}" cy="${P+bw*.12}" rx="${bw*.24}" ry="7"/><ellipse cx="${rx-bw*.1}" cy="${P+bw*.05}" rx="${bw*.17}" ry="5"/><ellipse cx="${W*.9}" cy="${P+bw*.16}" rx="${bw*.2}" ry="7"/></g>
+    <g class="me2 pr" data-m="ok">${rafi()}</g>
+    <g class="bu" stroke="#1d0f1c" stroke-width="4"><path d="M${-dw/2} -78H${dw/2}Q${dw/2+12} -78 ${dw/2+12} -66V-24Q${dw/2+12} -12 ${dw/2} -12H18L0 8 -8 -12H${-dw/2}Q${-dw/2-12} -12 ${-dw/2-12} -24V-66Q${-dw/2-12} -78 ${-dw/2} -78Z" fill="${ek?'#bff0c5':'#fff4da'}"/><text y="-34" text-anchor="middle" stroke="none" fill="${ek?'#075c38':'#e01e5a'}" style="font:800 ${nar?26:31}px var(--bn)">${ek?'Ride now':'ক্যাশ লাগবে'}</text></g>`;m.on=0;move()};
+  const move=()=>{if(!m)return;const b=sec.getBoundingClientRect();if(m.on&&(b.top>innerHeight||b.bottom<0))return;m.on=1;const t=cl((52-b.top)/(b.height-m.H)),{W,H,bw,R,P,ps,rx,bx}=m;
+    const n=ek?1:sm(.02,.26,t),w=ek?1-sm(.52,.72,t):sm(.16,.3,t);
+    const me=q('.me2'),bus=q('.bs2');let x=rx,dir=1,a=0,bX,o=1,cam=0,mood='ok',up=0,sc=1;
+    if(ek){const go=sm(.5,.92,t);bX=t<.5?-bw+(bx+bw)*(1-(1-cl(t/.2))**2):bx+(W*.5-bx)*sm(.5,.74,t);cam=go*W*1.2;dir=-1;const bd=sm(.42,.5,t);x=rx+(bx+bw*.29-rx)*bd;up=bd*bw*.07;sc=1-bd*.25;a=bd>0&&bd<1?18*Math.sin(bd*12):0;o=1-sm(.48,.51,t);mood=t<.24?'sad':'joy'}
+    else{const inn=cl(t/.2),out=sm(.74,1,t);x=-bw*.2+(rx+bw*.2)*inn+out*(W*.93-rx);a=inn<1?22*Math.sin(x/(bw*.05)):out>0&&out<1?16*Math.sin(x/(bw*.05)):0;dir=t>.34&&t<.72?-1:1;bX=t<.6?-bw+(bx+bw)*(1-(1-cl((t-.26)/.18))**2):bx+(W+bw-bx)*cl((t-.68)/.2)**2;mood=t>.47?'sad':'ok'}
+    me.setAttribute('transform',`translate(${x} ${P+bw*.03-up}) scale(${dir*ps*sc} ${ps*sc})`);me.setAttribute('opacity',o);me.dataset.m=mood;step(me,a);me.querySelector('.hd').setAttribute('transform',mood==='sad'?'rotate(12 2 -172)':'');me.querySelector('.gl').setAttribute('fill',ek&&t>.22?'#7df0a5':'#fff4da');
+    bus.setAttribute('transform',`translate(${bX} ${R})`);q('.bs2>svg').style.setProperty('--wh',(bX+cam)/(bw*.0565)*57.3+'deg');q('.cd2').setAttribute('opacity',ek&&t>.5?0:1);
+    if(ek){q('.in2').setAttribute('opacity',t>.5?1:0);const k=sm(.7,.95,t);if(m.k!==k){m.k=k;q('.tl').style.setProperty('--k',k.toFixed(3))};q('.tl').setAttribute('opacity',sm(.69,.73,t))}
+    [...q('.tf').children].forEach((e,i)=>{const X=ek?W*(.8-i*.44)+cl(t/.2)*W*1.5:-bw*(.35+i*.62)+cl(t/.27)*(W+bw*2);e.setAttribute('transform',`translate(${X} ${R})`);e.firstChild.style.setProperty('--wh',X/(bw*.05)*57.3+'deg')});
+    const bu=q('.bu'),dw=m.nar?97:117;bu.setAttribute('transform',`translate(${Math.min(W-dw-8,bX+bw*.29)} ${R-bw*.36})`);bu.setAttribute('opacity',ek?sm(.24,.28,t)*(1-sm(.4,.44,t)):sm(.47,.51,t)*(1-sm(.64,.68,t)));
+    q('.fx').setAttribute('transform',`translate(${-cam} 0)`);q('.pd').setAttribute('transform',`translate(${-cam} 0)`);q('.pd').setAttribute('opacity',w);q('.ct2').setAttribute('transform',`translate(${-cam*.3} 0)`);q('.ln').setAttribute('stroke-dashoffset',cam);
+    q('.lg2').setAttribute('opacity',n*.32);q('.st').setAttribute('opacity',n*(1-w));q('.mn').setAttribute('opacity',n*(1-w));rain.style.opacity=w;paintCity(v,n);
+    sec.firstElementChild.style.background=`linear-gradient(${sky([[0,'#f2703f'],[.1,'#b8407a'],[.2,'#3d2a7c'],[.32,'#1b1a5e'],[1,'#1b1a5e']],ek?1:t)},${sky([[0,'#ffc36b'],[.12,'#ff8f6b'],[.24,'#7a3a8c'],[.36,'#34338a'],[1,'#34338a']],ek?1:t)})`;
+    const S0=SAY[id];let i=0;S0.forEach((s,j)=>{if(t>=s[0])i=j});box[0].textContent=$('ch').textContent;if(i!==beat){beat=i;box[1].textContent=S0[i][1];box[2].textContent=S0[i][2];sec.querySelector('.hud').classList.toggle('fin',ek&&i===3)}};
+  new ResizeObserver(make).observe(v);return move}
+const roads=[street('stuck'),street('again')];
+
+/* pilot: each test opens a group of feathers */
+$('tail').innerHTML=Array.from({length:12},(_,i)=>`<g class="q" data-t="${Math.floor(i/3)+1}" style="--r:${-77+i*14}deg;--c:${['#0c8a55','#ff7a1a','#17b3ae','#e01e5a'][Math.floor(i/3)]};--d:#ffc914"><use href="#fb" transform="translate(0 -140) scale(.62)"/></g>`).join('')+'<svg x="-75" y="-74" width="150" height="74" viewBox="0 0 620 306"><use href="#bus"/></svg>';
+function gate(){all('#tail .q').forEach(e=>e.classList.toggle('off',!$('t'+e.dataset.t).checked));const f=[1,2,3,4].filter(i=>!$('t'+i).checked).length,go=!f;$('sig').className=go?'go':'';$('sh').textContent=go?'All four pass':f==1?'One test fails':`${['','','Two','Three','Four'][f]} tests fail`;$('sw').textContent=go?'Grow':'Stop';$('sp').textContent=go?'100 BRTC buses in 2028, and a trial with 30 private buses.':'We stop, or work under another company, such as Shohoz. The rest of the Tk 5.4 crore is never raised.'}
+[1,2,3,4].forEach(i=>$('t'+i).onchange=gate);gate();
+
+/* scroll: the step nearest the reading line drives its picture */
+const act={ppl:people,jam:jam,cng:cngS,wallet:scene,grow:depot,coins:coin},at={};
+const lists=all('.steps').map(l=>[l.dataset.for,[...l.children]]);
+let tick=0;
+function frame(){tick=0;const vh=innerHeight,y=scrollY,narrow=innerWidth<860,line=narrow?vh*.76:vh*.56;
+  for(const [k,li] of lists){let n=0;li.forEach((e,i)=>{if(e.getBoundingClientRect().top<line)n=i});if(at[k]!==n){at[k]=n;li.forEach((e,i)=>e.classList.toggle('on',i===n));act[k](n)}}
+  let c=0;tops.forEach((t,i)=>{if(y+vh*.4>=t)c=i});
+  const last=tops.length-1,nx=c<last?tops[c+1]-vh*.4:document.documentElement.scrollHeight-vh,st=c?tops[c]-vh*.4:0,f=c<last?(c+Math.max(0,Math.min(1,(y-st)/(nx-st))))/last:1;
+  $('done').style.transform=`scaleX(${f})`;$('nb').style.transform=`translateX(${f*route.clientWidth}px)`;
+  if(frame.c!==c){frame.c=c;links.forEach((a,i)=>i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+  if(y<vh*1.2){const p=cl(y/(vh*.8));$('start').style.setProperty('--r1',mix('#ff8f7d','#17b3ae',p));$('start').style.setProperty('--r2',mix('#ffa488','#2cc4bd',p));const k=(1-Math.min(1,y/vh)*.75).toFixed(3);if(!calm&&fan.k!==k)fan.style.setProperty('--k',fan.k=k)}
+  {const b=$('lanes').getBoundingClientRect();if(b.top<vh&&b.bottom>0){const p=calm?1:sm(0,1,(vh*.92-b.top)/(vh*.62));if($('lanes').p!==p){$('lanes').p=p;$('lanes').style.setProperty('--p',p.toFixed(4));$('lanes').style.setProperty('--wh',p*1400+'deg')}}}
+  clock(y+vh*.5);roads.forEach(f=>f());
+  ride()}
+const ask=()=>{tick||(tick=requestAnimationFrame(frame))};
+addEventListener('scroll',ask,{passive:true});
+const ro2=new ResizeObserver(()=>{measure();ask()});ro2.observe(document.body);
+measure();frame();
+/* rest the moving parts that are off screen */
+const zz=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('zz',!x.isIntersecting)));['start','money','stuck','again','jam'].forEach(i=>zz.observe($(i)));
+}</script>
+
+</body>
+</html>
